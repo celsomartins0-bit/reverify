@@ -1,0 +1,3786 @@
+{
+  "seed": 20261229,
+  "generator": "generate_cases.py (mutações sistemáticas validadas por execução)",
+  "total_defects": 142,
+  "cases": [
+    {
+      "id": "countocc-01",
+      "task": "countocc",
+      "family": "searching",
+      "class": "duplicate_handling",
+      "channel": "L2",
+      "claim": "Quantas vezes o alvo ocorre na lista.",
+      "correct_src": "import sys\nvals = [int(x) for x in sys.argv[1].split(',')]\ntarget = int(sys.argv[2])\ncount = 0\nfor v in vals:\n    if v == target:\n        count = count + 1\nprint(count)\n",
+      "defect_src": "import sys\nvals = [int(x) for x in sys.argv[1].split(',')]\ntarget = int(sys.argv[2])\ncount = 0\nfor v in set(vals):\n    if v == target:\n        count = count + 1\nprint(count)\n",
+      "recorded_args": [
+        "2,5,8,3",
+        "2"
+      ],
+      "property_args": [
+        [
+          "7,1,7",
+          "7"
+        ],
+        [
+          "4,4,4",
+          "9"
+        ]
+      ],
+      "recorded_expected": "1\n",
+      "property_expected": [
+        "2\n",
+        "0\n"
+      ]
+    },
+    {
+      "id": "rangecount-01",
+      "task": "rangecount",
+      "family": "counting",
+      "class": "boundary_condition",
+      "channel": "L2",
+      "claim": "Quantos elementos estão entre 10 e 20, inclusive, incluindo repetidos.",
+      "correct_src": "import sys\nvals = [int(x) for x in sys.argv[1].split(',')]\ncount = 0\nfor v in vals:\n    if 10 <= v <= 20:\n        count = count + 1\nprint(count)\n",
+      "defect_src": "import sys\nvals = [int(x) for x in sys.argv[1].split(',')]\ncount = 0\nfor v in vals:\n    if 10 < v < 20:\n        count = count + 1\nprint(count)\n",
+      "recorded_args": [
+        "5,15,25,18,30"
+      ],
+      "property_args": [
+        [
+          "10,20,1"
+        ],
+        [
+          "15,15,2"
+        ]
+      ],
+      "recorded_expected": "2\n",
+      "property_expected": [
+        "2\n",
+        "2\n"
+      ]
+    },
+    {
+      "id": "average-01",
+      "task": "average",
+      "family": "arithmetic",
+      "class": "truncation",
+      "channel": "L2",
+      "claim": "A média aritmética dos elementos, com duas casas decimais, incluindo repetidos.",
+      "correct_src": "import sys\nvals = [int(x) for x in sys.argv[1].split(',')]\ntotal = 0\nfor v in vals:\n    total = total + v\nprint(f'{total / len(vals):.2f}')\n",
+      "defect_src": "import sys\nvals = [int(x) for x in sys.argv[1].split(',')]\ntotal = 0\nfor v in vals:\n    total = total + v\nprint(f'{total // len(vals):.2f}')\n",
+      "recorded_args": [
+        "2,4,6"
+      ],
+      "property_args": [
+        [
+          "1,2"
+        ],
+        [
+          "3,3,6"
+        ]
+      ],
+      "recorded_expected": "4.00\n",
+      "property_expected": [
+        "1.50\n",
+        "4.00\n"
+      ]
+    },
+    {
+      "id": "firstindex-03",
+      "task": "firstindex",
+      "family": "searching",
+      "class": "wrong_comparison",
+      "channel": "L1",
+      "claim": "A posição (a começar em 0) da primeira ocorrência do alvo, ou -1 se não ocorrer.",
+      "correct_src": "import sys\nvals = [int(x) for x in sys.argv[1].split(',')]\ntarget = int(sys.argv[2])\nidx = -1\nfor i, v in enumerate(vals):\n    if v == target:\n        idx = i\n        break\nprint(idx)\n",
+      "defect_src": "import sys\nvals = [int(x) for x in sys.argv[1].split(',')]\ntarget = int(sys.argv[2])\nidx = -1\nfor i, v in enumerate(vals):\n    if v > target:\n        idx = i\n        break\nprint(idx)\n",
+      "recorded_args": [
+        "4,7,2,9",
+        "7"
+      ],
+      "property_args": [
+        [
+          "5,5,5",
+          "5"
+        ],
+        [
+          "1,2,3",
+          "8"
+        ]
+      ],
+      "recorded_expected": "1\n",
+      "property_expected": [
+        "0\n",
+        "-1\n"
+      ]
+    },
+    {
+      "id": "firstindex-05",
+      "task": "firstindex",
+      "family": "searching",
+      "class": "stale_output",
+      "channel": "L2",
+      "claim": "A posição (a começar em 0) da primeira ocorrência do alvo, ou -1 se não ocorrer.",
+      "correct_src": "import sys\nvals = [int(x) for x in sys.argv[1].split(',')]\ntarget = int(sys.argv[2])\nidx = -1\nfor i, v in enumerate(vals):\n    if v == target:\n        idx = i\n        break\nprint(idx)\n",
+      "defect_src": "import sys\nvals = [int(x) for x in sys.argv[1].split(',')]\ntarget = int(sys.argv[2])\nidx = -1\nfor i, v in enumerate(vals):\n    if v == target:\n        idx = i\n        break\nprint(i)\n",
+      "recorded_args": [
+        "4,7,2,9",
+        "7"
+      ],
+      "property_args": [
+        [
+          "5,5,5",
+          "5"
+        ],
+        [
+          "1,2,3",
+          "8"
+        ]
+      ],
+      "recorded_expected": "1\n",
+      "property_expected": [
+        "0\n",
+        "-1\n"
+      ]
+    },
+    {
+      "id": "vowels-01",
+      "task": "vowels",
+      "family": "strings",
+      "class": "case_handling",
+      "channel": "L2",
+      "claim": "Quantas vogais tem a cadeia, maiúsculas ou minúsculas.",
+      "correct_src": "import sys\ns = sys.argv[1]\ncount = 0\nfor ch in s:\n    if ch in 'aeiouAEIOU':\n        count = count + 1\nprint(count)\n",
+      "defect_src": "import sys\ns = sys.argv[1]\ncount = 0\nfor ch in s:\n    if ch in 'aeiou':\n        count = count + 1\nprint(count)\n",
+      "recorded_args": [
+        "abacaxi"
+      ],
+      "property_args": [
+        [
+          "AEIOU"
+        ],
+        [
+          "xyz"
+        ]
+      ],
+      "recorded_expected": "4\n",
+      "property_expected": [
+        "5\n",
+        "0\n"
+      ]
+    },
+    {
+      "id": "firstindex-06",
+      "task": "firstindex",
+      "family": "searching",
+      "class": "missing_element",
+      "channel": "L1",
+      "claim": "A posição (a começar em 0) da primeira ocorrência do alvo, ou -1 se não ocorrer.",
+      "correct_src": "import sys\nvals = [int(x) for x in sys.argv[1].split(',')]\ntarget = int(sys.argv[2])\nidx = -1\nfor i, v in enumerate(vals):\n    if v == target:\n        idx = i\n        break\nprint(idx)\n",
+      "defect_src": "import sys\nvals = [int(x) for x in sys.argv[1].split(',')]\ntarget = int(sys.argv[2])\nidx = -1\nfor i, v in enumerate(vals[1:]):\n    if v == target:\n        idx = i\n        break\nprint(idx)\n",
+      "recorded_args": [
+        "4,7,2,9",
+        "7"
+      ],
+      "property_args": [
+        [
+          "5,5,5",
+          "5"
+        ],
+        [
+          "1,2,3",
+          "8"
+        ]
+      ],
+      "recorded_expected": "1\n",
+      "property_expected": [
+        "0\n",
+        "-1\n"
+      ]
+    },
+    {
+      "id": "sortjoin-07",
+      "task": "sortjoin",
+      "family": "sorting",
+      "class": "sign_flip",
+      "channel": "L1",
+      "claim": "Os elementos ordenados por ordem crescente, separados por vírgulas.",
+      "correct_src": "import sys\nvals = [int(x) for x in sys.argv[1].split(',')]\nprint(','.join(str(x) for x in sorted(vals)))\n",
+      "defect_src": "import sys\nvals = [int(x) for x in sys.argv[1].split(',')]\nprint(','.join(str(-x) for x in sorted(vals)))\n",
+      "recorded_args": [
+        "4,1,3,2"
+      ],
+      "property_args": [
+        [
+          "5,5,1"
+        ],
+        [
+          "0,-2,7"
+        ]
+      ],
+      "recorded_expected": "1,2,3,4\n",
+      "property_expected": [
+        "1,5,5\n",
+        "-2,0,7\n"
+      ]
+    },
+    {
+      "id": "product-05",
+      "task": "product",
+      "family": "arithmetic",
+      "class": "off_by_one",
+      "channel": "L1",
+      "claim": "O produto de todos os elementos, incluindo repetidos.",
+      "correct_src": "import sys\nvals = [int(x) for x in sys.argv[1].split(',')]\ntotal = 1\nfor v in vals:\n    total = total * v\nprint(total)\n",
+      "defect_src": "import sys\nvals = [int(x) for x in sys.argv[1].split(',')]\ntotal = 1\nfor v in vals[:-1]:\n    total = total * v\nprint(total)\n",
+      "recorded_args": [
+        "2,3,4"
+      ],
+      "property_args": [
+        [
+          "5,5"
+        ],
+        [
+          "0,7,3"
+        ]
+      ],
+      "recorded_expected": "24\n",
+      "property_expected": [
+        "25\n",
+        "0\n"
+      ]
+    },
+    {
+      "id": "reverse-02",
+      "task": "reverse",
+      "family": "strings",
+      "class": "wrong_operator",
+      "channel": "L1",
+      "claim": "A cadeia invertida.",
+      "correct_src": "import sys\ns = sys.argv[1]\nprint(s[::-1])\n",
+      "defect_src": "import sys\ns = sys.argv[1]\nprint(s.upper()[::-1])\n",
+      "recorded_args": [
+        "casa"
+      ],
+      "property_args": [
+        [
+          "sol"
+        ],
+        [
+          "lua"
+        ]
+      ],
+      "recorded_expected": "asac\n",
+      "property_expected": [
+        "los\n",
+        "aul\n"
+      ]
+    },
+    {
+      "id": "palindrome-02",
+      "task": "palindrome",
+      "family": "strings",
+      "class": "wrong_operator",
+      "channel": "L1",
+      "claim": "Se a cadeia é um palíndromo, ignorando maiúsculas/minúsculas.",
+      "correct_src": "import sys\ns = sys.argv[1]\nt = s.lower()\nprint('yes' if t == t[::-1] else 'no')\n",
+      "defect_src": "import sys\ns = sys.argv[1]\nt = s.lower()\nprint('yes' if t != t[::-1] else 'no')\n",
+      "recorded_args": [
+        "radar"
+      ],
+      "property_args": [
+        [
+          "Level"
+        ],
+        [
+          "casa"
+        ]
+      ],
+      "recorded_expected": "yes\n",
+      "property_expected": [
+        "yes\n",
+        "no\n"
+      ]
+    },
+    {
+      "id": "counteven-07",
+      "task": "counteven",
+      "family": "counting",
+      "class": "constant_offset",
+      "channel": "L1",
+      "claim": "Quantos elementos são pares (o zero conta como par), incluindo repetidos.",
+      "correct_src": "import sys\nvals = [int(x) for x in sys.argv[1].split(',')]\ncount = 0\nfor v in vals:\n    if v % 2 == 0:\n        count = count + 1\nprint(count)\n",
+      "defect_src": "import sys\nvals = [int(x) for x in sys.argv[1].split(',')]\ncount = 0\nfor v in vals:\n    if v % 2 == 0:\n        count = count + 1\nprint(count + 1)\n",
+      "recorded_args": [
+        "1,2,3,4,5,6,8"
+      ],
+      "property_args": [
+        [
+          "2,2,8"
+        ],
+        [
+          "0,3,7"
+        ]
+      ],
+      "recorded_expected": "4\n",
+      "property_expected": [
+        "3\n",
+        "1\n"
+      ]
+    },
+    {
+      "id": "countge-08",
+      "task": "countge",
+      "family": "counting",
+      "class": "constant_offset",
+      "channel": "L1",
+      "claim": "Quantos elementos são maiores ou iguais a 10, incluindo repetidos.",
+      "correct_src": "import sys\nvals = [int(x) for x in sys.argv[1].split(',')]\ncount = 0\nfor v in vals:\n    if v >= 10:\n        count = count + 1\nprint(count)\n",
+      "defect_src": "import sys\nvals = [int(x) for x in sys.argv[1].split(',')]\ncount = 0\nfor v in vals:\n    if v >= 10:\n        count = count + 1\nprint(count + 1)\n",
+      "recorded_args": [
+        "5,12,7,20,30"
+      ],
+      "property_args": [
+        [
+          "10,10,4"
+        ],
+        [
+          "25,1,25"
+        ]
+      ],
+      "recorded_expected": "3\n",
+      "property_expected": [
+        "2\n",
+        "2\n"
+      ]
+    },
+    {
+      "id": "counteven-06",
+      "task": "counteven",
+      "family": "counting",
+      "class": "missing_element",
+      "channel": "L2",
+      "claim": "Quantos elementos são pares (o zero conta como par), incluindo repetidos.",
+      "correct_src": "import sys\nvals = [int(x) for x in sys.argv[1].split(',')]\ncount = 0\nfor v in vals:\n    if v % 2 == 0:\n        count = count + 1\nprint(count)\n",
+      "defect_src": "import sys\nvals = [int(x) for x in sys.argv[1].split(',')]\ncount = 0\nfor v in vals[1:]:\n    if v % 2 == 0:\n        count = count + 1\nprint(count)\n",
+      "recorded_args": [
+        "1,2,3,4,5,6,8"
+      ],
+      "property_args": [
+        [
+          "2,2,8"
+        ],
+        [
+          "0,3,7"
+        ]
+      ],
+      "recorded_expected": "4\n",
+      "property_expected": [
+        "3\n",
+        "1\n"
+      ]
+    },
+    {
+      "id": "maxdiff-03",
+      "task": "maxdiff",
+      "family": "sorting",
+      "class": "off_by_one",
+      "channel": "L1",
+
+      "claim": "A diferença entre o maior e o menor elemento.",
+      "correct_src": "import sys\nvals = [int(x) for x in sys.argv[1].split(',')]\nhi = vals[0]\nlo = vals[0]\nfor v in vals[1:]:\n    if v > hi:\n        hi = v\n    if v < lo:\n        lo = v\nprint(hi - lo)\n",
+      "defect_src": "import sys\nvals = [int(x) for x in sys.argv[1].split(',')]\nhi = vals[0]\nlo = vals[0]\nfor v in vals[2:]:\n    if v > hi:\n        hi = v\n    if v < lo:\n        lo = v\nprint(hi - lo)\n",
+      "recorded_args": [
+        "3,9,1,7"
+      ],
+      "property_args": [
+        [
+          "5,5,5"
+        ],
+        [
+          "-4,0,4"
+        ]
+      ],
+      "recorded_expected": "8\n",
+      "property_expected": [
+        "0\n",
+        "8\n"
+      ]
+    },
+    {
+      "id": "counteven-02",
+      "task": "counteven",
+      "family": "counting",
+      "class": "off_by_one",
+      "channel": "L1",
+      "claim": "Quantos elementos são pares (o zero conta como par), incluindo repetidos.",
+      "correct_src": "import sys\nvals = [int(x) for x in sys.argv[1].split(',')]\ncount = 0\nfor v in vals:\n    if v % 2 == 0:\n        count = count + 1\nprint(count)\n",
+      "defect_src": "import sys\nvals = [int(x) for x in sys.argv[1].split(',')]\ncount = 0\nfor v in vals[:-1]:\n    if v % 2 == 0:\n        count = count + 1\nprint(count)\n",
+      "recorded_args": [
+        "1,2,3,4,5,6,8"
+      ],
+      "property_args": [
+        [
+          "2,2,8"
+        ],
+        [
+          "0,3,7"
+        ]
+      ],
+      "recorded_expected": "4\n",
+      "property_expected": [
+        "3\n",
+        "1\n"
+      ]
+    },
+    {
+      "id": "subchain-05",
+      "task": "subchain",
+      "family": "arithmetic",
+      "class": "stale_output",
+      "channel": "L1",
+      "claim": "O primeiro elemento menos todos os seguintes, por ordem.",
+      "correct_src": "import sys\nvals = [int(x) for x in sys.argv[1].split(',')]\nacc = vals[0]\nfor v in vals[1:]:\n    acc = acc - v\nprint(acc)\n",
+      "defect_src": "import sys\nvals = [int(x) for x in sys.argv[1].split(',')]\nacc = vals[0]\nfor v in vals[1:]:\n    prev = acc\n    acc = acc - v\nprint(prev)\n",
+      "recorded_args": [
+        "20,3,4,2"
+      ],
+      "property_args": [
+        [
+          "10,1,1"
+        ],
+        [
+          "5,0,5"
+        ]
+      ],
+      "recorded_expected": "11\n",
+      "property_expected": [
+        "8\n",
+        "0\n"
+      ]
+    },
+    {
+      "id": "dotprod-02",
+      "task": "dotprod",
+      "family": "arithmetic",
+      "class": "wrong_operator",
+      "channel": "L1",
+      "claim": "Produto interno das duas listas, elemento a elemento.",
+      "correct_src": "import sys\na = [int(x) for x in sys.argv[1].split(',')]\nb = [int(x) for x in sys.argv[2].split(',')]\ntotal = 0\nfor i in range(len(a)):\n    total = total + a[i] * b[i]\nprint(total)\n",
+      "defect_src": "import sys\na = [int(x) for x in sys.argv[1].split(',')]\nb = [int(x) for x in sys.argv[2].split(',')]\ntotal = 0\nfor i in range(len(a)):\n    total = total * a[i] * b[i]\nprint(total)\n",
+      "recorded_args": [
+        "1,2,3",
+        "4,5,6"
+      ],
+      "property_args": [
+        [
+          "2,2",
+          "3,3"
+        ],
+        [
+          "0,5",
+          "7,1"
+        ]
+      ],
+      "recorded_expected": "32\n",
+      "property_expected": [
+        "12\n",
+        "5\n"
+      ]
+    },
+    {
+      "id": "product-08",
+      "task": "product",
+      "family": "arithmetic",
+      "class": "duplicate_handling",
+      "channel": "L2",
+      "claim": "O produto de todos os elementos, incluindo repetidos.",
+      "correct_src": "import sys\nvals = [int(x) for x in sys.argv[1].split(',')]\ntotal = 1\nfor v in vals:\n    total = total * v\nprint(total)\n",
+      "defect_src": "import sys\nvals = [int(x) for x in sys.argv[1].split(',')]\ntotal = 1\nfor v in set(vals):\n    total = total * v\nprint(total)\n",
+      "recorded_args": [
+        "2,3,4"
+      ],
+      "property_args": [
+        [
+          "5,5"
+        ],
+        [
+          "0,7,3"
+        ]
+      ],
+      "recorded_expected": "24\n",
+      "property_expected": [
+        "25\n",
+        "0\n"
+      ]
+    },
+    {
+      "id": "median-04",
+      "task": "median",
+      "family": "sorting",
+      "class": "wrong_aggregation",
+      "channel": "L1",
+      "claim": "O elemento do meio depois de ordenar (o do meio superior, se a contagem for par).",
+      "correct_src": "import sys\nvals = [int(x) for x in sys.argv[1].split(',')]\ns = sorted(vals)\nn = len(s)\nprint(s[n // 2])\n",
+      "defect_src": "import sys\nvals = [int(x) for x in sys.argv[1].split(',')]\ns = sorted(vals)\nn = len(s)\nprint(s[-1])\n",
+      "recorded_args": [
+        "5,1,3"
+      ],
+      "property_args": [
+        [
+          "4,1,3,2"
+        ],
+        [
+          "9,9,1"
+        ]
+      ],
+      "recorded_expected": "3\n",
+      "property_expected": [
+        "3\n",
+        "9\n"
+      ]
+    },
+    {
+      "id": "secondmax-06",
+      "task": "secondmax",
+      "family": "sorting",
+      "class": "missing_element",
+      "channel": "L2",
+      "claim": "O segundo maior elemento (repetidos contam).",
+      "correct_src": "import sys\nvals = [int(x) for x in sys.argv[1].split(',')]\ns = sorted(vals)\nprint(s[-2])\n",
+      "defect_src": "import sys\nvals = [int(x) for x in sys.argv[1].split(',')]\ns = sorted(vals[1:])\nprint(s[-2])\n",
+      "recorded_args": [
+        "1,9,4"
+      ],
+      "property_args": [
+        [
+          "9,9,1"
+        ],
+        [
+          "3,3,3,1"
+        ]
+      ],
+      "recorded_expected": "4\n",
+      "property_expected": [
+        "9\n",
+        "3\n"
+      ]
+    },
+    {
+      "id": "subchain-03",
+      "task": "subchain",
+      "family": "arithmetic",
+      "class": "off_by_one",
+      "channel": "L1",
+      "claim": "O primeiro elemento menos todos os seguintes, por ordem.",
+      "correct_src": "import sys\nvals = [int(x) for x in sys.argv[1].split(',')]\nacc = vals[0]\nfor v in vals[1:]:\n    acc = acc - v\nprint(acc)\n",
+      "defect_src": "import sys\nvals = [int(x) for x in sys.argv[1].split(',')]\nacc = vals[0]\nfor v in vals[2:]:\n    acc = acc - v\nprint(acc)\n",
+      "recorded_args": [
+        "20,3,4,2"
+      ],
+      "property_args": [
+        [
+          "10,1,1"
+        ],
+        [
+          "5,0,5"
+        ]
+      ],
+      "recorded_expected": "11\n",
+      "property_expected": [
+        "8\n",
+        "0\n"
+      ]
+    },
+    {
+      "id": "sortjoin-05",
+      "task": "sortjoin",
+      "family": "sorting",
+      "class": "stale_output",
+      "channel": "L1",
+      "claim": "Os elementos ordenados por ordem crescente, separados por vírgulas.",
+      "correct_src": "import sys\nvals = [int(x) for x in sys.argv[1].split(',')]\nprint(','.join(str(x) for x in sorted(vals)))\n",
+      "defect_src": "import sys\nvals = [int(x) for x in sys.argv[1].split(',')]\nprint(','.join(str(x) for x in vals))\n",
+      "recorded_args": [
+        "4,1,3,2"
+      ],
+      "property_args": [
+        [
+          "5,5,1"
+        ],
+        [
+          "0,-2,7"
+        ]
+      ],
+      "recorded_expected": "1,2,3,4\n",
+      "property_expected": [
+        "1,5,5\n",
+        "-2,0,7\n"
+      ]
+    },
+    {
+      "id": "sumsq-03",
+      "task": "sumsq",
+      "family": "arithmetic",
+      "class": "sign_flip",
+      "channel": "L1",
+      "claim": "A soma dos quadrados de todos os elementos, incluindo repetidos.",
+      "correct_src": "import sys\nvals = [int(x) for x in sys.argv[1].split(',')]\ntotal = 0\nfor v in vals:\n    total = total + v * v\nprint(total)\n",
+      "defect_src": "import sys\nvals = [int(x) for x in sys.argv[1].split(',')]\ntotal = 0\nfor v in vals:\n    total = total + v * v\nprint(-total)\n",
+      "recorded_args": [
+        "1,2,3,4"
+      ],
+      "property_args": [
+        [
+          "2,2,3"
+        ],
+        [
+          "0,5,0"
+        ]
+      ],
+      "recorded_expected": "30\n",
+      "property_expected": [
+        "17\n",
+        "25\n"
+      ]
+    },
+    {
+      "id": "sum-05",
+      "task": "sum",
+      "family": "arithmetic",
+      "class": "off_by_one",
+      "channel": "L1",
+      "claim": "A soma de todos os elementos, incluindo repetidos.",
+      "correct_src": "import sys\nvals = [int(x) for x in sys.argv[1].split(',')]\ntotal = 0\nfor v in vals:\n    total = total + v\nprint(total)\n",
+      "defect_src": "import sys\nvals = [int(x) for x in sys.argv[1].split(',')]\ntotal = 0\nfor v in vals[:-1]:\n    total = total + v\nprint(total)\n",
+      "recorded_args": [
+        "3,1,4,5,9"
+      ],
+      "property_args": [
+        [
+          "5,5,2"
+        ],
+        [
+          "0,7,0,3"
+        ]
+      ],
+      "recorded_expected": "22\n",
+      "property_expected": [
+        "12\n",
+        "10\n"
+      ]
+    },
+    {
+      "id": "vowels-06",
+      "task": "vowels",
+      "family": "strings",
+      "class": "missing_element",
+      "channel": "L1",
+      "claim": "Quantas vogais tem a cadeia, maiúsculas ou minúsculas.",
+      "correct_src": "import sys\ns = sys.argv[1]\ncount = 0\nfor ch in s:\n    if ch in 'aeiouAEIOU':\n        count = count + 1\nprint(count)\n",
+      "defect_src": "import sys\ns = sys.argv[1]\ncount = 0\nfor ch in s[1:]:\n    if ch in 'aeiouAEIOU':\n        count = count + 1\nprint(count)\n",
+      "recorded_args": [
+        "abacaxi"
+      ],
+      "property_args": [
+        [
+          "AEIOU"
+        ],
+        [
+          "xyz"
+        ]
+      ],
+      "recorded_expected": "4\n",
+      "property_expected": [
+        "5\n",
+        "0\n"
+      ]
+    },
+    {
+      "id": "average-02",
+      "task": "average",
+      "family": "arithmetic",
+      "class": "wrong_operator",
+      "channel": "L1",
+      "claim": "A média aritmética dos elementos, com duas casas decimais, incluindo repetidos.",
+      "correct_src": "import sys\nvals = [int(x) for x in sys.argv[1].split(',')]\ntotal = 0\nfor v in vals:\n    total = total + v\nprint(f'{total / len(vals):.2f}')\n",
+      "defect_src": "import sys\nvals = [int(x) for x in sys.argv[1].split(',')]\ntotal = 0\nfor v in vals:\n    total = total * v\nprint(f'{total / len(vals):.2f}')\n",
+      "recorded_args": [
+        "2,4,6"
+      ],
+      "property_args": [
+        [
+          "1,2"
+        ],
+        [
+          "3,3,6"
+        ]
+      ],
+      "recorded_expected": "4.00\n",
+      "property_expected": [
+        "1.50\n",
+        "4.00\n"
+      ]
+    },
+    {
+      "id": "counteven-08",
+      "task": "counteven",
+      "family": "counting",
+      "class": "zero_handling",
+      "channel": "L2",
+      "claim": "Quantos elementos são pares (o zero conta como par), incluindo repetidos.",
+      "correct_src": "import sys\nvals = [int(x) for x in sys.argv[1].split(',')]\ncount = 0\nfor v in vals:\n    if v % 2 == 0:\n        count = count + 1\nprint(count)\n",
+      "defect_src": "import sys\nvals = [int(x) for x in sys.argv[1].split(',')]\ncount = 0\nfor v in vals:\n    if v % 2 == 0 and v != 0:\n        count = count + 1\nprint(count)\n",
+      "recorded_args": [
+        "1,2,3,4,5,6,8"
+      ],
+      "property_args": [
+        [
+          "2,2,8"
+        ],
+        [
+          "0,3,7"
+        ]
+      ],
+      "recorded_expected": "4\n",
+      "property_expected": [
+        "3\n",
+        "1\n"
+      ]
+    },
+    {
+      "id": "longestword-05",
+      "task": "longestword",
+      "family": "strings",
+      "class": "constant_offset",
+      "channel": "L1",
+      "claim": "O comprimento da palavra mais longa.",
+      "correct_src": "import sys\nwords = sys.argv[1].split()\nbest = 0\nfor w in words:\n    if len(w) > best:\n        best = len(w)\nprint(best)\n",
+      "defect_src": "import sys\nwords = sys.argv[1].split()\nbest = 0\nfor w in words:\n    if len(w) > best:\n        best = len(w)\nprint(best + 1)\n",
+      "recorded_args": [
+        "o sol brilha"
+      ],
+      "property_args": [
+        [
+          "aa  bb"
+        ],
+        [
+          "x yy zzz"
+        ],
+        [
+          "a b"
+        ]
+      ],
+      "recorded_expected": "6\n",
+      "property_expected": [
+        "2\n",
+        "3\n",
+        "1\n"
+      ]
+    },
+    {
+      "id": "countge-07",
+      "task": "countge",
+      "family": "counting",
+      "class": "missing_element",
+      "channel": "L2",
+      "claim": "Quantos elementos são maiores ou iguais a 10, incluindo repetidos.",
+      "correct_src": "import sys\nvals = [int(x) for x in sys.argv[1].split(',')]\ncount = 0\nfor v in vals:\n    if v >= 10:\n        count = count + 1\nprint(count)\n",
+      "defect_src": "import sys\nvals = [int(x) for x in sys.argv[1].split(',')]\ncount = 0\nfor v in vals[1:]:\n    if v >= 10:\n        count = count + 1\nprint(count)\n",
+      "recorded_args": [
+        "5,12,7,20,30"
+      ],
+      "property_args": [
+        [
+          "10,10,4"
+        ],
+        [
+          "25,1,25"
+        ]
+      ],
+      "recorded_expected": "3\n",
+      "property_expected": [
+        "2\n",
+        "2\n"
+      ]
+    },
+    {
+      "id": "longestword-04",
+      "task": "longestword",
+      "family": "strings",
+      "class": "wrong_initial",
+      "channel": "L2",
+      "claim": "O comprimento da palavra mais longa.",
+      "correct_src": "import sys\nwords = sys.argv[1].split()\nbest = 0\nfor w in words:\n    if len(w) > best:\n        best = len(w)\nprint(best)\n",
+      "defect_src": "import sys\nwords = sys.argv[1].split()\nbest = 2\nfor w in words:\n    if len(w) > best:\n        best = len(w)\nprint(best)\n",
+      "recorded_args": [
+        "o sol brilha"
+      ],
+      "property_args": [
+        [
+          "aa  bb"
+        ],
+        [
+          "x yy zzz"
+        ],
+        [
+          "a b"
+        ]
+      ],
+      "recorded_expected": "6\n",
+      "property_expected": [
+        "2\n",
+        "3\n",
+        "1\n"
+      ]
+    },
+    {
+      "id": "average-06",
+      "task": "average",
+      "family": "arithmetic",
+      "class": "sign_flip",
+      "channel": "L1",
+      "claim": "A média aritmética dos elementos, com duas casas decimais, incluindo repetidos.",
+      "correct_src": "import sys\nvals = [int(x) for x in sys.argv[1].split(',')]\ntotal = 0\nfor v in vals:\n    total = total + v\nprint(f'{total / len(vals):.2f}')\n",
+      "defect_src": "import sys\nvals = [int(x) for x in sys.argv[1].split(',')]\ntotal = 0\nfor v in vals:\n    total = total + v\nprint(f'{-(total / len(vals)):.2f}')\n",
+      "recorded_args": [
+        "2,4,6"
+      ],
+      "property_args": [
+        [
+          "1,2"
+        ],
+        [
+          "3,3,6"
+        ]
+      ],
+      "recorded_expected": "4.00\n",
+      "property_expected": [
+        "1.50\n",
+        "4.00\n"
+      ]
+    },
+    {
+      "id": "wordcount-01",
+      "task": "wordcount",
+      "family": "strings",
+      "class": "whitespace_handling",
+      "channel": "L2",
+      "claim": "Quantas palavras tem a cadeia (espaços repetidos contam como um separador).",
+      "correct_src": "import sys\ns = sys.argv[1]\nprint(len(s.split()))\n",
+      "defect_src": "import sys\ns = sys.argv[1]\nprint(len(s.split(' ')))\n",
+      "recorded_args": [
+        "o ceu esta azul"
+      ],
+      "property_args": [
+        [
+          "um  dois"
+        ],
+        [
+          "palavra"
+        ]
+      ],
+      "recorded_expected": "4\n",
+      "property_expected": [
+        "2\n",
+        "1\n"
+      ]
+    },
+    {
+      "id": "wordcount-04",
+      "task": "wordcount",
+      "family": "strings",
+      "class": "constant_offset",
+      "channel": "L1",
+      "claim": "Quantas palavras tem a cadeia (espaços repetidos contam como um separador).",
+      "correct_src": "import sys\ns = sys.argv[1]\nprint(len(s.split()))\n",
+      "defect_src": "import sys\ns = sys.argv[1]\nprint(len(s.split()) + 1)\n",
+      "recorded_args": [
+        "o ceu esta azul"
+      ],
+      "property_args": [
+        [
+          "um  dois"
+        ],
+        [
+          "palavra"
+        ]
+      ],
+      "recorded_expected": "4\n",
+      "property_expected": [
+        "2\n",
+        "1\n"
+      ]
+    },
+    {
+      "id": "subchain-06",
+      "task": "subchain",
+      "family": "arithmetic",
+      "class": "wrong_initial",
+      "channel": "L1",
+      "claim": "O primeiro elemento menos todos os seguintes, por ordem.",
+      "correct_src": "import sys\nvals = [int(x) for x in sys.argv[1].split(',')]\nacc = vals[0]\nfor v in vals[1:]:\n    acc = acc - v\nprint(acc)\n",
+      "defect_src": "import sys\nvals = [int(x) for x in sys.argv[1].split(',')]\nacc = 0\nfor v in vals[1:]:\n    acc = acc - v\nprint(acc)\n",
+      "recorded_args": [
+        "20,3,4,2"
+      ],
+      "property_args": [
+        [
+          "10,1,1"
+        ],
+        [
+          "5,0,5"
+        ]
+      ],
+      "recorded_expected": "11\n",
+      "property_expected": [
+        "8\n",
+        "0\n"
+      ]
+    },
+    {
+      "id": "sum-07",
+      "task": "sum",
+      "family": "arithmetic",
+      "class": "stale_output",
+      "channel": "L1",
+      "claim": "A soma de todos os elementos, incluindo repetidos.",
+      "correct_src": "import sys\nvals = [int(x) for x in sys.argv[1].split(',')]\ntotal = 0\nfor v in vals:\n    total = total + v\nprint(total)\n",
+      "defect_src": "import sys\nvals = [int(x) for x in sys.argv[1].split(',')]\ntotal = 0\nfor v in vals:\n    prev = total\n    total = total + v\nprint(prev)\n",
+      "recorded_args": [
+        "3,1,4,5,9"
+      ],
+      "property_args": [
+        [
+          "5,5,2"
+        ],
+        [
+          "0,7,0,3"
+        ]
+      ],
+      "recorded_expected": "22\n",
+      "property_expected": [
+        "12\n",
+        "10\n"
+      ]
+    },
+    {
+      "id": "average-04",
+      "task": "average",
+      "family": "arithmetic",
+      "class": "wrong_initial",
+      "channel": "L1",
+      "claim": "A média aritmética dos elementos, com duas casas decimais, incluindo repetidos.",
+      "correct_src": "import sys\nvals = [int(x) for x in sys.argv[1].split(',')]\ntotal = 0\nfor v in vals:\n    total = total + v\nprint(f'{total / len(vals):.2f}')\n",
+      "defect_src": "import sys\nvals = [int(x) for x in sys.argv[1].split(',')]\ntotal = 3\nfor v in vals:\n    total = total + v\nprint(f'{total / len(vals):.2f}')\n",
+      "recorded_args": [
+        "2,4,6"
+      ],
+      "property_args": [
+        [
+          "1,2"
+        ],
+        [
+          "3,3,6"
+        ]
+      ],
+      "recorded_expected": "4.00\n",
+      "property_expected": [
+        "1.50\n",
+        "4.00\n"
+      ]
+    },
+    {
+      "id": "sum-03",
+      "task": "sum",
+      "family": "arithmetic",
+      "class": "sign_flip",
+      "channel": "L1",
+      "claim": "A soma de todos os elementos, incluindo repetidos.",
+      "correct_src": "import sys\nvals = [int(x) for x in sys.argv[1].split(',')]\ntotal = 0\nfor v in vals:\n    total = total + v\nprint(total)\n",
+      "defect_src": "import sys\nvals = [int(x) for x in sys.argv[1].split(',')]\ntotal = 0\nfor v in vals:\n    total = total + v\nprint(-total)\n",
+      "recorded_args": [
+        "3,1,4,5,9"
+      ],
+      "property_args": [
+        [
+          "5,5,2"
+        ],
+        [
+          "0,7,0,3"
+        ]
+      ],
+      "recorded_expected": "22\n",
+      "property_expected": [
+        "12\n",
+        "10\n"
+      ]
+    },
+    {
+      "id": "reverse-03",
+      "task": "reverse",
+      "family": "strings",
+      "class": "off_by_one",
+      "channel": "L1",
+      "claim": "A cadeia invertida.",
+      "correct_src": "import sys\ns = sys.argv[1]\nprint(s[::-1])\n",
+      "defect_src": "import sys\ns = sys.argv[1]\nprint(s[-2::-1])\n",
+      "recorded_args": [
+        "casa"
+      ],
+      "property_args": [
+        [
+          "sol"
+        ],
+        [
+          "lua"
+        ]
+      ],
+      "recorded_expected": "asac\n",
+      "property_expected": [
+        "los\n",
+        "aul\n"
+      ]
+    },
+    {
+      "id": "wordcount-05",
+      "task": "wordcount",
+      "family": "strings",
+      "class": "wrong_operator",
+      "channel": "L1",
+      "claim": "Quantas palavras tem a cadeia (espaços repetidos contam como um separador).",
+      "correct_src": "import sys\ns = sys.argv[1]\nprint(len(s.split()))\n",
+      "defect_src": "import sys\ns = sys.argv[1]\nprint(sum(len(w) for w in s.split()))\n",
+      "recorded_args": [
+        "o ceu esta azul"
+      ],
+      "property_args": [
+        [
+          "um  dois"
+        ],
+        [
+          "palavra"
+        ]
+      ],
+      "recorded_expected": "4\n",
+      "property_expected": [
+        "2\n",
+        "1\n"
+      ]
+    },
+    {
+      "id": "secondmax-05",
+      "task": "secondmax",
+      "family": "sorting",
+      "class": "sign_flip",
+      "channel": "L1",
+      "claim": "O segundo maior elemento (repetidos contam).",
+      "correct_src": "import sys\nvals = [int(x) for x in sys.argv[1].split(',')]\ns = sorted(vals)\nprint(s[-2])\n",
+      "defect_src": "import sys\nvals = [int(x) for x in sys.argv[1].split(',')]\ns = sorted(vals)\nprint(-s[-2])\n",
+      "recorded_args": [
+        "1,9,4"
+      ],
+      "property_args": [
+        [
+          "9,9,1"
+        ],
+        [
+          "3,3,3,1"
+        ]
+      ],
+      "recorded_expected": "4\n",
+      "property_expected": [
+        "9\n",
+        "3\n"
+      ]
+    },
+    {
+      "id": "palindrome-01",
+      "task": "palindrome",
+      "family": "strings",
+      "class": "case_handling",
+      "channel": "L2",
+      "claim": "Se a cadeia é um palíndromo, ignorando maiúsculas/minúsculas.",
+      "correct_src": "import sys\ns = sys.argv[1]\nt = s.lower()\nprint('yes' if t == t[::-1] else 'no')\n",
+      "defect_src": "import sys\ns = sys.argv[1]\nt = s\nprint('yes' if t == t[::-1] else 'no')\n",
+      "recorded_args": [
+        "radar"
+      ],
+      "property_args": [
+        [
+          "Level"
+        ],
+        [
+          "casa"
+        ]
+      ],
+      "recorded_expected": "yes\n",
+      "property_expected": [
+        "yes\n",
+        "no\n"
+      ]
+    },
+    {
+      "id": "subchain-07",
+      "task": "subchain",
+      "family": "arithmetic",
+      "class": "constant_offset",
+      "channel": "L1",
+      "claim": "O primeiro elemento menos todos os seguintes, por ordem.",
+      "correct_src": "import sys\nvals = [int(x) for x in sys.argv[1].split(',')]\nacc = vals[0]\nfor v in vals[1:]:\n    acc = acc - v\nprint(acc)\n",
+      "defect_src": "import sys\nvals = [int(x) for x in sys.argv[1].split(',')]\nacc = vals[0]\nfor v in vals[1:]:\n    acc = acc - v\nprint(acc + 1)\n",
+      "recorded_args": [
+        "20,3,4,2"
+      ],
+      "property_args": [
+        [
+          "10,1,1"
+        ],
+        [
+          "5,0,5"
+        ]
+      ],
+      "recorded_expected": "11\n",
+      "property_expected": [
+        "8\n",
+        "0\n"
+      ]
+    },
+    {
+      "id": "sum-02",
+      "task": "sum",
+      "family": "arithmetic",
+      "class": "wrong_initial",
+      "channel": "L1",
+      "claim": "A soma de todos os elementos, incluindo repetidos.",
+      "correct_src": "import sys\nvals = [int(x) for x in sys.argv[1].split(',')]\ntotal = 0\nfor v in vals:\n    total = total + v\nprint(total)\n",
+      "defect_src": "import sys\nvals = [int(x) for x in sys.argv[1].split(',')]\ntotal = 1\nfor v in vals:\n    total = total + v\nprint(total)\n",
+      "recorded_args": [
+        "3,1,4,5,9"
+      ],
+      "property_args": [
+        [
+          "5,5,2"
+        ],
+        [
+          "0,7,0,3"
+        ]
+      ],
+      "recorded_expected": "22\n",
+      "property_expected": [
+        "12\n",
+        "10\n"
+      ]
+    },
+    {
+      "id": "dotprod-03",
+      "task": "dotprod",
+      "family": "arithmetic",
+      "class": "off_by_one",
+      "channel": "L1",
+      "claim": "Produto interno das duas listas, elemento a elemento.",
+      "correct_src": "import sys\na = [int(x) for x in sys.argv[1].split(',')]\nb = [int(x) for x in sys.argv[2].split(',')]\ntotal = 0\nfor i in range(len(a)):\n    total = total + a[i] * b[i]\nprint(total)\n",
+      "defect_src": "import sys\na = [int(x) for x in sys.argv[1].split(',')]\nb = [int(x) for x in sys.argv[2].split(',')]\ntotal = 0\nfor i in range(len(a) - 1):\n    total = total + a[i] * b[i]\nprint(total)\n",
+      "recorded_args": [
+        "1,2,3",
+        "4,5,6"
+      ],
+      "property_args": [
+        [
+          "2,2",
+          "3,3"
+        ],
+        [
+          "0,5",
+          "7,1"
+
+        ]
+      ],
+      "recorded_expected": "32\n",
+      "property_expected": [
+        "12\n",
+        "5\n"
+      ]
+    },
+    {
+      "id": "average-03",
+      "task": "average",
+      "family": "arithmetic",
+      "class": "off_by_one",
+      "channel": "L1",
+      "claim": "A média aritmética dos elementos, com duas casas decimais, incluindo repetidos.",
+      "correct_src": "import sys\nvals = [int(x) for x in sys.argv[1].split(',')]\ntotal = 0\nfor v in vals:\n    total = total + v\nprint(f'{total / len(vals):.2f}')\n",
+      "defect_src": "import sys\nvals = [int(x) for x in sys.argv[1].split(',')]\ntotal = 0\nfor v in vals:\n    total = total + v\nprint(f'{total / len(vals) - 1:.2f}')\n",
+      "recorded_args": [
+        "2,4,6"
+      ],
+      "property_args": [
+        [
+          "1,2"
+        ],
+        [
+          "3,3,6"
+        ]
+      ],
+      "recorded_expected": "4.00\n",
+      "property_expected": [
+        "1.50\n",
+        "4.00\n"
+      ]
+    },
+    {
+      "id": "secondmax-02",
+      "task": "secondmax",
+      "family": "sorting",
+      "class": "off_by_one",
+      "channel": "L1",
+      "claim": "O segundo maior elemento (repetidos contam).",
+      "correct_src": "import sys\nvals = [int(x) for x in sys.argv[1].split(',')]\ns = sorted(vals)\nprint(s[-2])\n",
+      "defect_src": "import sys\nvals = [int(x) for x in sys.argv[1].split(',')]\ns = sorted(vals)\nprint(s[-3])\n",
+      "recorded_args": [
+        "1,9,4"
+      ],
+      "property_args": [
+        [
+          "9,9,1"
+        ],
+        [
+          "3,3,3,1"
+        ]
+      ],
+      "recorded_expected": "4\n",
+      "property_expected": [
+        "9\n",
+        "3\n"
+      ]
+    },
+    {
+      "id": "wordcount-02",
+      "task": "wordcount",
+      "family": "strings",
+      "class": "stale_output",
+      "channel": "L1",
+      "claim": "Quantas palavras tem a cadeia (espaços repetidos contam como um separador).",
+      "correct_src": "import sys\ns = sys.argv[1]\nprint(len(s.split()))\n",
+      "defect_src": "import sys\ns = sys.argv[1]\nprint(len(s))\n",
+      "recorded_args": [
+        "o ceu esta azul"
+      ],
+      "property_args": [
+        [
+          "um  dois"
+        ],
+        [
+          "palavra"
+        ]
+      ],
+      "recorded_expected": "4\n",
+      "property_expected": [
+        "2\n",
+        "1\n"
+      ]
+    },
+    {
+      "id": "average-05",
+      "task": "average",
+      "family": "arithmetic",
+      "class": "stale_output",
+      "channel": "L1",
+      "claim": "A média aritmética dos elementos, com duas casas decimais, incluindo repetidos.",
+      "correct_src": "import sys\nvals = [int(x) for x in sys.argv[1].split(',')]\ntotal = 0\nfor v in vals:\n    total = total + v\nprint(f'{total / len(vals):.2f}')\n",
+      "defect_src": "import sys\nvals = [int(x) for x in sys.argv[1].split(',')]\ntotal = 0\nfor v in vals:\n    total = total + v\nprint(f'{vals[0]:.2f}')\n",
+      "recorded_args": [
+        "2,4,6"
+      ],
+      "property_args": [
+        [
+          "1,2"
+        ],
+        [
+          "3,3,6"
+        ]
+      ],
+      "recorded_expected": "4.00\n",
+      "property_expected": [
+        "1.50\n",
+        "4.00\n"
+      ]
+    },
+    {
+      "id": "vowels-05",
+      "task": "vowels",
+      "family": "strings",
+      "class": "stale_output",
+      "channel": "L1",
+      "claim": "Quantas vogais tem a cadeia, maiúsculas ou minúsculas.",
+      "correct_src": "import sys\ns = sys.argv[1]\ncount = 0\nfor ch in s:\n    if ch in 'aeiouAEIOU':\n        count = count + 1\nprint(count)\n",
+      "defect_src": "import sys\ns = sys.argv[1]\ncount = 0\nprev = 0\nfor ch in s:\n    if ch in 'aeiouAEIOU':\n        prev = count\n        count = count + 1\nprint(prev)\n",
+      "recorded_args": [
+        "abacaxi"
+      ],
+      "property_args": [
+        [
+          "AEIOU"
+        ],
+        [
+          "xyz"
+        ]
+      ],
+      "recorded_expected": "4\n",
+      "property_expected": [
+        "5\n",
+        "0\n"
+      ]
+    },
+    {
+      "id": "countge-04",
+      "task": "countge",
+      "family": "counting",
+      "class": "wrong_initial",
+      "channel": "L1",
+      "claim": "Quantos elementos são maiores ou iguais a 10, incluindo repetidos.",
+      "correct_src": "import sys\nvals = [int(x) for x in sys.argv[1].split(',')]\ncount = 0\nfor v in vals:\n    if v >= 10:\n        count = count + 1\nprint(count)\n",
+      "defect_src": "import sys\nvals = [int(x) for x in sys.argv[1].split(',')]\ncount = 1\nfor v in vals:\n    if v >= 10:\n        count = count + 1\nprint(count)\n",
+      "recorded_args": [
+        "5,12,7,20,30"
+      ],
+      "property_args": [
+        [
+          "10,10,4"
+        ],
+        [
+          "25,1,25"
+        ]
+      ],
+      "recorded_expected": "3\n",
+      "property_expected": [
+        "2\n",
+        "2\n"
+      ]
+    },
+    {
+      "id": "dotprod-01",
+      "task": "dotprod",
+      "family": "arithmetic",
+      "class": "swapped_vars",
+      "channel": "L1",
+      "claim": "Produto interno das duas listas, elemento a elemento.",
+      "correct_src": "import sys\na = [int(x) for x in sys.argv[1].split(',')]\nb = [int(x) for x in sys.argv[2].split(',')]\ntotal = 0\nfor i in range(len(a)):\n    total = total + a[i] * b[i]\nprint(total)\n",
+      "defect_src": "import sys\na = [int(x) for x in sys.argv[1].split(',')]\nb = [int(x) for x in sys.argv[2].split(',')]\ntotal = 0\nfor i in range(len(a)):\n    total = total + a[i] * b[len(b) - 1 - i]\nprint(total)\n",
+      "recorded_args": [
+        "1,2,3",
+        "4,5,6"
+      ],
+      "property_args": [
+        [
+          "2,2",
+          "3,3"
+        ],
+        [
+          "0,5",
+          "7,1"
+        ]
+      ],
+      "recorded_expected": "32\n",
+      "property_expected": [
+        "12\n",
+        "5\n"
+      ]
+    },
+    {
+      "id": "sum-04",
+      "task": "sum",
+      "family": "arithmetic",
+      "class": "constant_offset",
+      "channel": "L1",
+      "claim": "A soma de todos os elementos, incluindo repetidos.",
+      "correct_src": "import sys\nvals = [int(x) for x in sys.argv[1].split(',')]\ntotal = 0\nfor v in vals:\n    total = total + v\nprint(total)\n",
+      "defect_src": "import sys\nvals = [int(x) for x in sys.argv[1].split(',')]\ntotal = 0\nfor v in vals:\n    total = total + v\nprint(total + 1)\n",
+      "recorded_args": [
+        "3,1,4,5,9"
+      ],
+      "property_args": [
+        [
+          "5,5,2"
+        ],
+        [
+          "0,7,0,3"
+        ]
+      ],
+      "recorded_expected": "22\n",
+      "property_expected": [
+        "12\n",
+        "10\n"
+      ]
+    },
+    {
+      "id": "altsum-03",
+      "task": "altsum",
+      "family": "arithmetic",
+      "class": "off_by_one",
+      "channel": "L1",
+      "claim": "Soma alternada: primeiro menos o segundo mais o terceiro, etc.",
+      "correct_src": "import sys\nvals = [int(x) for x in sys.argv[1].split(',')]\ntotal = 0\nsign = 1\nfor v in vals:\n    total = total + sign * v\n    sign = -sign\nprint(total)\n",
+      "defect_src": "import sys\nvals = [int(x) for x in sys.argv[1].split(',')]\ntotal = 0\nsign = 1\nfor v in vals[:-1]:\n    total = total + sign * v\n    sign = -sign\nprint(total)\n",
+      "recorded_args": [
+        "10,1,10,1"
+      ],
+      "property_args": [
+        [
+          "5,5,5"
+        ],
+        [
+          "7,0,3"
+        ]
+      ],
+      "recorded_expected": "18\n",
+      "property_expected": [
+        "5\n",
+        "10\n"
+      ]
+    },
+    {
+      "id": "median-01",
+      "task": "median",
+      "family": "sorting",
+      "class": "median_rule",
+      "channel": "L2",
+      "claim": "O elemento do meio depois de ordenar (o do meio superior, se a contagem for par).",
+      "correct_src": "import sys\nvals = [int(x) for x in sys.argv[1].split(',')]\ns = sorted(vals)\nn = len(s)\nprint(s[n // 2])\n",
+      "defect_src": "import sys\nvals = [int(x) for x in sys.argv[1].split(',')]\ns = sorted(vals)\nn = len(s)\nprint(s[(n - 1) // 2])\n",
+      "recorded_args": [
+        "5,1,3"
+      ],
+      "property_args": [
+        [
+          "4,1,3,2"
+        ],
+        [
+          "9,9,1"
+        ]
+      ],
+      "recorded_expected": "3\n",
+      "property_expected": [
+        "3\n",
+        "9\n"
+      ]
+    },
+    {
+      "id": "dotprod-04",
+      "task": "dotprod",
+      "family": "arithmetic",
+      "class": "wrong_initial",
+      "channel": "L1",
+      "claim": "Produto interno das duas listas, elemento a elemento.",
+      "correct_src": "import sys\na = [int(x) for x in sys.argv[1].split(',')]\nb = [int(x) for x in sys.argv[2].split(',')]\ntotal = 0\nfor i in range(len(a)):\n    total = total + a[i] * b[i]\nprint(total)\n",
+      "defect_src": "import sys\na = [int(x) for x in sys.argv[1].split(',')]\nb = [int(x) for x in sys.argv[2].split(',')]\ntotal = 1\nfor i in range(len(a)):\n    total = total + a[i] * b[i]\nprint(total)\n",
+      "recorded_args": [
+        "1,2,3",
+        "4,5,6"
+      ],
+      "property_args": [
+        [
+          "2,2",
+          "3,3"
+        ],
+        [
+          "0,5",
+          "7,1"
+        ]
+      ],
+      "recorded_expected": "32\n",
+      "property_expected": [
+        "12\n",
+        "5\n"
+      ]
+    },
+    {
+      "id": "sum-06",
+      "task": "sum",
+      "family": "arithmetic",
+      "class": "missing_element",
+      "channel": "L1",
+      "claim": "A soma de todos os elementos, incluindo repetidos.",
+      "correct_src": "import sys\nvals = [int(x) for x in sys.argv[1].split(',')]\ntotal = 0\nfor v in vals:\n    total = total + v\nprint(total)\n",
+      "defect_src": "import sys\nvals = [int(x) for x in sys.argv[1].split(',')]\ntotal = 0\nfor v in vals[1:]:\n    total = total + v\nprint(total)\n",
+      "recorded_args": [
+        "3,1,4,5,9"
+      ],
+      "property_args": [
+        [
+          "5,5,2"
+        ],
+        [
+          "0,7,0,3"
+        ]
+      ],
+      "recorded_expected": "22\n",
+      "property_expected": [
+        "12\n",
+        "10\n"
+      ]
+    },
+    {
+      "id": "altsum-06",
+      "task": "altsum",
+      "family": "arithmetic",
+      "class": "missing_element",
+      "channel": "L1",
+      "claim": "Soma alternada: primeiro menos o segundo mais o terceiro, etc.",
+      "correct_src": "import sys\nvals = [int(x) for x in sys.argv[1].split(',')]\ntotal = 0\nsign = 1\nfor v in vals:\n    total = total + sign * v\n    sign = -sign\nprint(total)\n",
+      "defect_src": "import sys\nvals = [int(x) for x in sys.argv[1].split(',')]\ntotal = 0\nsign = 1\nfor v in vals[1:]:\n    total = total + sign * v\n    sign = -sign\nprint(total)\n",
+      "recorded_args": [
+        "10,1,10,1"
+      ],
+      "property_args": [
+        [
+          "5,5,5"
+        ],
+        [
+          "7,0,3"
+        ]
+      ],
+      "recorded_expected": "18\n",
+      "property_expected": [
+        "5\n",
+        "10\n"
+      ]
+    },
+    {
+      "id": "subchain-01",
+      "task": "subchain",
+      "family": "arithmetic",
+      "class": "swapped_vars",
+      "channel": "L1",
+      "claim": "O primeiro elemento menos todos os seguintes, por ordem.",
+      "correct_src": "import sys\nvals = [int(x) for x in sys.argv[1].split(',')]\nacc = vals[0]\nfor v in vals[1:]:\n    acc = acc - v\nprint(acc)\n",
+      "defect_src": "import sys\nvals = [int(x) for x in sys.argv[1].split(',')]\nacc = vals[0]\nfor v in vals[1:]:\n    acc = v - acc\nprint(acc)\n",
+      "recorded_args": [
+        "20,3,4,2"
+      ],
+      "property_args": [
+        [
+          "10,1,1"
+        ],
+        [
+          "5,0,5"
+        ]
+      ],
+      "recorded_expected": "11\n",
+      "property_expected": [
+        "8\n",
+        "0\n"
+      ]
+    },
+    {
+      "id": "product-07",
+      "task": "product",
+      "family": "arithmetic",
+      "class": "stale_output",
+      "channel": "L1",
+      "claim": "O produto de todos os elementos, incluindo repetidos.",
+      "correct_src": "import sys\nvals = [int(x) for x in sys.argv[1].split(',')]\ntotal = 1\nfor v in vals:\n    total = total * v\nprint(total)\n",
+      "defect_src": "import sys\nvals = [int(x) for x in sys.argv[1].split(',')]\ntotal = 1\nfor v in vals:\n    prev = total\n    total = total * v\nprint(prev)\n",
+      "recorded_args": [
+        "2,3,4"
+      ],
+      "property_args": [
+        [
+          "5,5"
+        ],
+        [
+          "0,7,3"
+        ]
+      ],
+      "recorded_expected": "24\n",
+      "property_expected": [
+        "25\n",
+        "0\n"
+      ]
+    },
+    {
+      "id": "maxdiff-04",
+      "task": "maxdiff",
+      "family": "sorting",
+      "class": "wrong_initial",
+      "channel": "L1",
+      "claim": "A diferença entre o maior e o menor elemento.",
+      "correct_src": "import sys\nvals = [int(x) for x in sys.argv[1].split(',')]\nhi = vals[0]\nlo = vals[0]\nfor v in vals[1:]:\n    if v > hi:\n        hi = v\n    if v < lo:\n        lo = v\nprint(hi - lo)\n",
+      "defect_src": "import sys\nvals = [int(x) for x in sys.argv[1].split(',')]\nhi = vals[0]\nlo = 0\nfor v in vals[1:]:\n    if v > hi:\n        hi = v\n    if v < lo:\n        lo = v\nprint(hi - lo)\n",
+      "recorded_args": [
+        "3,9,1,7"
+      ],
+      "property_args": [
+        [
+          "5,5,5"
+        ],
+        [
+          "-4,0,4"
+        ]
+      ],
+      "recorded_expected": "8\n",
+      "property_expected": [
+        "0\n",
+        "8\n"
+      ]
+    },
+    {
+      "id": "rangecount-04",
+      "task": "rangecount",
+      "family": "counting",
+      "class": "wrong_initial",
+      "channel": "L1",
+      "claim": "Quantos elementos estão entre 10 e 20, inclusive, incluindo repetidos.",
+      "correct_src": "import sys\nvals = [int(x) for x in sys.argv[1].split(',')]\ncount = 0\nfor v in vals:\n    if 10 <= v <= 20:\n        count = count + 1\nprint(count)\n",
+      "defect_src": "import sys\nvals = [int(x) for x in sys.argv[1].split(',')]\ncount = 1\nfor v in vals:\n    if 10 <= v <= 20:\n        count = count + 1\nprint(count)\n",
+      "recorded_args": [
+        "5,15,25,18,30"
+      ],
+      "property_args": [
+        [
+          "10,20,1"
+        ],
+        [
+          "15,15,2"
+        ]
+      ],
+      "recorded_expected": "2\n",
+      "property_expected": [
+        "2\n",
+        "2\n"
+      ]
+    },
+    {
+      "id": "longestword-01",
+      "task": "longestword",
+      "family": "strings",
+      "class": "wrong_comparison",
+      "channel": "L1",
+      "claim": "O comprimento da palavra mais longa.",
+      "correct_src": "import sys\nwords = sys.argv[1].split()\nbest = 0\nfor w in words:\n    if len(w) > best:\n        best = len(w)\nprint(best)\n",
+      "defect_src": "import sys\nwords = sys.argv[1].split()\nbest = 0\nfor w in words:\n    if len(w) < best:\n        best = len(w)\nprint(best)\n",
+      "recorded_args": [
+        "o sol brilha"
+      ],
+      "property_args": [
+        [
+          "aa  bb"
+        ],
+        [
+          "x yy zzz"
+        ],
+        [
+          "a b"
+        ]
+      ],
+      "recorded_expected": "6\n",
+      "property_expected": [
+        "2\n",
+        "3\n",
+        "1\n"
+      ]
+    },
+    {
+      "id": "maxdiff-06",
+      "task": "maxdiff",
+      "family": "sorting",
+      "class": "missing_element",
+      "channel": "L2",
+      "claim": "A diferença entre o maior e o menor elemento.",
+      "correct_src": "import sys\nvals = [int(x) for x in sys.argv[1].split(',')]\nhi = vals[0]\nlo = vals[0]\nfor v in vals[1:]:\n    if v > hi:\n        hi = v\n    if v < lo:\n        lo = v\nprint(hi - lo)\n",
+      "defect_src": "import sys\nvals = [int(x) for x in sys.argv[1].split(',')]\nhi = vals[0]\nlo = vals[0]\nfor v in vals[1:-1]:\n    if v > hi:\n        hi = v\n    if v < lo:\n        lo = v\nprint(hi - lo)\n",
+      "recorded_args": [
+        "3,9,1,7"
+      ],
+      "property_args": [
+        [
+          "5,5,5"
+        ],
+        [
+          "-4,0,4"
+        ]
+      ],
+      "recorded_expected": "8\n",
+      "property_expected": [
+        "0\n",
+        "8\n"
+      ]
+    },
+    {
+      "id": "countocc-05",
+      "task": "countocc",
+      "family": "searching",
+      "class": "stale_output",
+      "channel": "L1",
+      "claim": "Quantas vezes o alvo ocorre na lista.",
+      "correct_src": "import sys\nvals = [int(x) for x in sys.argv[1].split(',')]\ntarget = int(sys.argv[2])\ncount = 0\nfor v in vals:\n    if v == target:\n        count = count + 1\nprint(count)\n",
+      "defect_src": "import sys\nvals = [int(x) for x in sys.argv[1].split(',')]\ntarget = int(sys.argv[2])\ncount = 0\nprev = 0\nfor v in vals:\n    if v == target:\n        prev = count\n        count = count + 1\nprint(prev)\n",
+      "recorded_args": [
+        "2,5,8,3",
+        "2"
+      ],
+      "property_args": [
+        [
+          "7,1,7",
+          "7"
+        ],
+        [
+          "4,4,4",
+          "9"
+        ]
+      ],
+      "recorded_expected": "1\n",
+      "property_expected": [
+        "2\n",
+        "0\n"
+      ]
+    },
+    {
+      "id": "sortjoin-06",
+      "task": "sortjoin",
+      "family": "sorting",
+      "class": "missing_element",
+      "channel": "L1",
+      "claim": "Os elementos ordenados por ordem crescente, separados por vírgulas.",
+      "correct_src": "import sys\nvals = [int(x) for x in sys.argv[1].split(',')]\nprint(','.join(str(x) for x in sorted(vals)))\n",
+      "defect_src": "import sys\nvals = [int(x) for x in sys.argv[1].split(',')]\nprint(','.join(str(x) for x in sorted(vals[1:])))\n",
+      "recorded_args": [
+        "4,1,3,2"
+      ],
+      "property_args": [
+        [
+          "5,5,1"
+        ],
+        [
+          "0,-2,7"
+        ]
+      ],
+      "recorded_expected": "1,2,3,4\n",
+      "property_expected": [
+        "1,5,5\n",
+        "-2,0,7\n"
+      ]
+    },
+    {
+      "id": "palindrome-05",
+      "task": "palindrome",
+      "family": "strings",
+      "class": "stale_output",
+      "channel": "L1",
+      "claim": "Se a cadeia é um palíndromo, ignorando maiúsculas/minúsculas.",
+      "correct_src": "import sys\ns = sys.argv[1]\nt = s.lower()\nprint('yes' if t == t[::-1] else 'no')\n",
+      "defect_src": "import sys\ns = sys.argv[1]\nt = s.lower()\nprint(t)\n",
+      "recorded_args": [
+        "radar"
+      ],
+      "property_args": [
+        [
+          "Level"
+        ],
+        [
+          "casa"
+        ]
+      ],
+      "recorded_expected": "yes\n",
+      "property_expected": [
+        "yes\n",
+        "no\n"
+      ]
+    },
+    {
+      "id": "product-01",
+      "task": "product",
+      "family": "arithmetic",
+      "class": "wrong_operator",
+      "channel": "L1",
+      "claim": "O produto de todos os elementos, incluindo repetidos.",
+      "correct_src": "import sys\nvals = [int(x) for x in sys.argv[1].split(',')]\ntotal = 1\nfor v in vals:\n    total = total * v\nprint(total)\n",
+      "defect_src": "import sys\nvals = [int(x) for x in sys.argv[1].split(',')]\ntotal = 1\nfor v in vals:\n    total = total + v\nprint(total)\n",
+      "recorded_args": [
+        "2,3,4"
+      ],
+      "property_args": [
+        [
+          "5,5"
+        ],
+        [
+          "0,7,3"
+        ]
+      ],
+      "recorded_expected": "24\n",
+      "property_expected": [
+        "25\n",
+        "0\n"
+      ]
+    },
+    {
+      "id": "median-06",
+      "task": "median",
+      "family": "sorting",
+      "class": "wrong_aggregation",
+      "channel": "L2",
+      "claim": "O elemento do meio depois de ordenar (o do meio superior, se a contagem for par).",
+      "correct_src": "import sys\nvals = [int(x) for x in sys.argv[1].split(',')]\ns = sorted(vals)\nn = len(s)\nprint(s[n // 2])\n",
+      "defect_src": "import sys\nvals = [int(x) for x in sys.argv[1].split(',')]\ns = sorted(vals)\nn = len(s)\nprint(sum(vals) // len(vals))\n",
+      "recorded_args": [
+        "5,1,3"
+      ],
+      "property_args": [
+        [
+          "4,1,3,2"
+        ],
+        [
+          "9,9,1"
+        ]
+      ],
+      "recorded_expected": "3\n",
+      "property_expected": [
+        "3\n",
+        "9\n"
+      ]
+    },
+    {
+      "id": "dotprod-05",
+      "task": "dotprod",
+      "family": "arithmetic",
+      "class": "stale_output",
+      "channel": "L1",
+      "claim": "Produto interno das duas listas, elemento a elemento.",
+      "correct_src": "import sys\na = [int(x) for x in sys.argv[1].split(',')]\nb = [int(x) for x in sys.argv[2].split(',')]\ntotal = 0\nfor i in range(len(a)):\n    total = total + a[i] * b[i]\nprint(total)\n",
+      "defect_src": "import sys\na = [int(x) for x in sys.argv[1].split(',')]\nb = [int(x) for x in sys.argv[2].split(',')]\ntotal = 0\nfor i in range(len(a)):\n    prev = total\n    total = total + a[i] * b[i]\nprint(prev)\n",
+      "recorded_args": [
+        "1,2,3",
+        "4,5,6"
+      ],
+      "property_args": [
+        [
+          "2,2",
+          "3,3"
+        ],
+        [
+          "0,5",
+          "7,1"
+        ]
+      ],
+      "recorded_expected": "32\n",
+      "property_expected": [
+        "12\n",
+        "5\n"
+      ]
+    },
+    {
+      "id": "maxdiff-05",
+      "task": "maxdiff",
+      "family": "sorting",
+      "class": "wrong_aggregation",
+      "channel": "L1",
+      "claim": "A diferença entre o maior e o menor elemento.",
+      "correct_src": "import sys\nvals = [int(x) for x in sys.argv[1].split(',')]\nhi = vals[0]\nlo = vals[0]\nfor v in vals[1:]:\n    if v > hi:\n        hi = v\n    if v < lo:\n        lo = v\nprint(hi - lo)\n",
+      "defect_src": "import sys\nvals = [int(x) for x in sys.argv[1].split(',')]\nhi = vals[0]\nlo = vals[0]\nfor v in vals[1:]:\n    if v > hi:\n        hi = v\n    if v < lo:\n        lo = v\nprint(hi)\n",
+      "recorded_args": [
+        "3,9,1,7"
+      ],
+      "property_args": [
+        [
+          "5,5,5"
+        ],
+        [
+          "-4,0,4"
+        ]
+      ],
+      "recorded_expected": "8\n",
+      "property_expected": [
+        "0\n",
+        "8\n"
+      ]
+    },
+    {
+      "id": "secondmax-03",
+      "task": "secondmax",
+      "family": "sorting",
+      "class": "wrong_aggregation",
+      "channel": "L1",
+      "claim": "O segundo maior elemento (repetidos contam).",
+      "correct_src": "import sys\nvals = [int(x) for x in sys.argv[1].split(',')]\ns = sorted(vals)\nprint(s[-2])\n",
+      "defect_src": "import sys\nvals = [int(x) for x in sys.argv[1].split(',')]\ns = sorted(vals)\nprint(s[-1])\n",
+      "recorded_args": [
+        "1,9,4"
+      ],
+      "property_args": [
+        [
+          "9,9,1"
+        ],
+        [
+          "3,3,3,1"
+        ]
+      ],
+      "recorded_expected": "4\n",
+      "property_expected": [
+        "9\n",
+        "3\n"
+      ]
+    },
+    {
+      "id": "counteven-05",
+      "task": "counteven",
+      "family": "counting",
+      "class": "duplicate_handling",
+      "channel": "L2",
+      "claim": "Quantos elementos são pares (o zero conta como par), incluindo repetidos.",
+      "correct_src": "import sys\nvals = [int(x) for x in sys.argv[1].split(',')]\ncount = 0\nfor v in vals:\n    if v % 2 == 0:\n        count = count + 1\nprint(count)\n",
+      "defect_src": "import sys\nvals = [int(x) for x in sys.argv[1].split(',')]\ncount = 0\nfor v in set(vals):\n    if v % 2 == 0:\n        count = count + 1\nprint(count)\n",
+      "recorded_args": [
+        "1,2,3,4,5,6,8"
+      ],
+      "property_args": [
+        [
+          "2,2,8"
+        ],
+        [
+          "0,3,7"
+        ]
+      ],
+      "recorded_expected": "4\n",
+      "property_expected": [
+        "3\n",
+        "1\n"
+      ]
+    },
+    {
+      "id": "rangecount-06",
+      "task": "rangecount",
+      "family": "counting",
+      "class": "duplicate_handling",
+      "channel": "L2",
+      "claim": "Quantos elementos estão entre 10 e 20, inclusive, incluindo repetidos.",
+      "correct_src": "import sys\nvals = [int(x) for x in sys.argv[1].split(',')]\ncount = 0\nfor v in vals:\n    if 10 <= v <= 20:\n        count = count + 1\nprint(count)\n",
+      "defect_src": "import sys\nvals = [int(x) for x in sys.argv[1].split(',')]\ncount = 0\nfor v in set(vals):\n    if 10 <= v <= 20:\n        count = count + 1\nprint(count)\n",
+      "recorded_args": [
+        "5,15,25,18,30"
+      ],
+      "property_args": [
+        [
+          "10,20,1"
+        ],
+        [
+          "15,15,2"
+        ]
+      ],
+      "recorded_expected": "2\n",
+      "property_expected": [
+        "2\n",
+        "2\n"
+      ]
+    },
+    {
+      "id": "rangecount-03",
+      "task": "rangecount",
+      "family": "counting",
+      "class": "wrong_comparison",
+      "channel": "L1",
+      "claim": "Quantos elementos estão entre 10 e 20, inclusive, incluindo repetidos.",
+      "correct_src": "import sys\nvals = [int(x) for x in sys.argv[1].split(',')]\ncount = 0\nfor v in vals:\n    if 10 <= v <= 20:\n        count = count + 1\nprint(count)\n",
+      "defect_src": "import sys\nvals = [int(x) for x in sys.argv[1].split(',')]\ncount = 0\nfor v in vals:\n    if v < 10 or v > 20:\n        count = count + 1\nprint(count)\n",
+      "recorded_args": [
+        "5,15,25,18,30"
+      ],
+      "property_args": [
+        [
+          "10,20,1"
+        ],
+        [
+          "15,15,2"
+        ]
+      ],
+      "recorded_expected": "2\n",
+      "property_expected": [
+        "2\n",
+        "2\n"
+      ]
+    },
+    {
+      "id": "product-06",
+      "task": "product",
+      "family": "arithmetic",
+      "class": "missing_element",
+      "channel": "L1",
+      "claim": "O produto de todos os elementos, incluindo repetidos.",
+      "correct_src": "import sys\nvals = [int(x) for x in sys.argv[1].split(',')]\ntotal = 1\nfor v in vals:\n    total = total * v\nprint(total)\n",
+      "defect_src": "import sys\nvals = [int(x) for x in sys.argv[1].split(',')]\ntotal = 1\nfor v in vals[1:]:\n    total = total * v\nprint(total)\n",
+      "recorded_args": [
+        "2,3,4"
+      ],
+      "property_args": [
+        [
+          "5,5"
+        ],
+        [
+          "0,7,3"
+        ]
+      ],
+      "recorded_expected": "24\n",
+      "property_expected": [
+        "25\n",
+        "0\n"
+      ]
+    },
+    {
+      "id": "sum-01",
+      "task": "sum",
+      "family": "arithmetic",
+      "class": "wrong_operator",
+      "channel": "L1",
+      "claim": "A soma de todos os elementos, incluindo repetidos.",
+      "correct_src": "import sys\nvals = [int(x) for x in sys.argv[1].split(',')]\ntotal = 0\nfor v in vals:\n    total = total + v\nprint(total)\n",
+      "defect_src": "import sys\nvals = [int(x) for x in sys.argv[1].split(',')]\ntotal = 0\nfor v in vals:\n    total = total * v\nprint(total)\n",
+      "recorded_args": [
+        "3,1,4,5,9"
+      ],
+      "property_args": [
+        [
+          "5,5,2"
+        ],
+        [
+          "0,7,0,3"
+        ]
+      ],
+      "recorded_expected": "22\n",
+      "property_expected": [
+        "12\n",
+        "10\n"
+      ]
+    },
+    {
+      "id": "sumsq-08",
+      "task": "sumsq",
+      "family": "arithmetic",
+      "class": "duplicate_handling",
+      "channel": "L2",
+      "claim": "A soma dos quadrados de todos os elementos, incluindo repetidos.",
+      "correct_src": "import sys\nvals = [int(x) for x in sys.argv[1].split(',')]\ntotal = 0\nfor v in vals:\n    total = total + v * v\nprint(total)\n",
+      "defect_src": "import sys\nvals = [int(x) for x in sys.argv[1].split(',')]\ntotal = 0\nfor v in set(vals):\n    total = total + v * v\nprint(total)\n",
+      "recorded_args": [
+        "1,2,3,4"
+      ],
+      "property_args": [
+        [
+          "2,2,3"
+        ],
+        [
+          "0,5,0"
+        ]
+      ],
+      "recorded_expected": "30\n",
+      "property_expected": [
+        "17\n",
+        "25\n"
+      ]
+    },
+    {
+      "id": "countocc-07",
+      "task": "countocc",
+      "family": "searching",
+      "class": "missing_element",
+      "channel": "L1",
+      "claim": "Quantas vezes o alvo ocorre na lista.",
+      "correct_src": "import sys\nvals = [int(x) for x in sys.argv[1].split(',')]\ntarget = int(sys.argv[2])\ncount = 0\nfor v in vals:\n    if v == target:\n        count = count + 1\nprint(count)\n",
+      "defect_src": "import sys\nvals = [int(x) for x in sys.argv[1].split(',')]\ntarget = int(sys.argv[2])\ncount = 0\nfor v in vals[1:]:\n    if v == target:\n        count = count + 1\nprint(count)\n",
+      "recorded_args": [
+        "2,5,8,3",
+        "2"
+      ],
+      "property_args": [
+        [
+          "7,1,7",
+          "7"
+        ],
+        [
+          "4,4,4",
+          "9"
+        ]
+      ],
+      "recorded_expected": "1\n",
+      "property_expected": [
+        "2\n",
+        "0\n"
+      ]
+    },
+    {
+      "id": "secondmax-04",
+      "task": "secondmax",
+      "family": "sorting",
+      "class": "stale_output",
+      "channel": "L1",
+      "claim": "O segundo maior elemento (repetidos contam).",
+      "correct_src": "import sys\nvals = [int(x) for x in sys.argv[1].split(',')]\ns = sorted(vals)\nprint(s[-2])\n",
+      "defect_src": "import sys\nvals = [int(x) for x in sys.argv[1].split(',')]\ns = sorted(vals)\nprint(s[0])\n",
+      "recorded_args": [
+        "1,9,4"
+      ],
+      "property_args": [
+        [
+          "9,9,1"
+        ],
+        [
+          "3,3,3,1"
+        ]
+      ],
+      "recorded_expected": "4\n",
+      "property_expected": [
+        "9\n",
+        "3\n"
+      ]
+    },
+    {
+      "id": "product-02",
+      "task": "product",
+      "family": "arithmetic",
+      "class": "wrong_initial",
+      "channel": "L1",
+      "claim": "O produto de todos os elementos, incluindo repetidos.",
+      "correct_src": "import sys\nvals = [int(x) for x in sys.argv[1].split(',')]\ntotal = 1\nfor v in vals:\n    total = total * v\nprint(total)\n",
+      "defect_src": "import sys\nvals = [int(x) for x in sys.argv[1].split(',')]\ntotal = 2\nfor v in vals:\n    total = total * v\nprint(total)\n",
+      "recorded_args": [
+        "2,3,4"
+      ],
+      "property_args": [
+        [
+          "5,5"
+        ],
+        [
+          "0,7,3"
+        ]
+      ],
+      "recorded_expected": "24\n",
+      "property_expected": [
+        "25\n",
+        "0\n"
+      ]
+    },
+    {
+      "id": "altsum-01",
+      "task": "altsum",
+      "family": "arithmetic",
+      "class": "sign_flip",
+      "channel": "L1",
+      "claim": "Soma alternada: primeiro menos o segundo mais o terceiro, etc.",
+      "correct_src": "import sys\nvals = [int(x) for x in sys.argv[1].split(',')]\ntotal = 0\nsign = 1\nfor v in vals:\n    total = total + sign * v\n    sign = -sign\nprint(total)\n",
+      "defect_src": "import sys\nvals = [int(x) for x in sys.argv[1].split(',')]\ntotal = 0\nsign = -1\nfor v in vals:\n    total = total + sign * v\n    sign = -sign\nprint(total)\n",
+      "recorded_args": [
+        "10,1,10,1"
+      ],
+      "property_args": [
+        [
+          "5,5,5"
+        ],
+        [
+          "7,0,3"
+        ]
+      ],
+      "recorded_expected": "18\n",
+      "property_expected": [
+        "5\n",
+        "10\n"
+      ]
+    },
+    {
+      "id": "sumsq-05",
+      "task": "sumsq",
+      "family": "arithmetic",
+      "class": "off_by_one",
+      "channel": "L1",
+      "claim": "A soma dos quadrados de todos os elementos, incluindo repetidos.",
+      "correct_src": "import sys\nvals = [int(x) for x in sys.argv[1].split(',')]\ntotal = 0\nfor v in vals:\n    total = total + v * v\nprint(total)\n",
+      "defect_src": "import sys\nvals = [int(x) for x in sys.argv[1].split(',')]\ntotal = 0\nfor v in vals[:-1]:\n    total = total + v * v\nprint(total)\n",
+      "recorded_args": [
+        "1,2,3,4"
+      ],
+      "property_args": [
+        [
+          "2,2,3"
+        ],
+        [
+          "0,5,0"
+        ]
+      ],
+      "recorded_expected": "30\n",
+      "property_expected": [
+        "17\n",
+        "25\n"
+      ]
+    },
+    {
+      "id": "altsum-02",
+      "task": "altsum",
+      "family": "arithmetic",
+      "class": "wrong_operator",
+      "channel": "L1",
+      "claim": "Soma alternada: primeiro menos o segundo mais o terceiro, etc.",
+      "correct_src": "import sys\nvals = [int(x) for x in sys.argv[1].split(',')]\ntotal = 0\nsign = 1\nfor v in vals:\n    total = total + sign * v\n    sign = -sign\nprint(total)\n",
+      "defect_src": "import sys\nvals = [int(x) for x in sys.argv[1].split(',')]\ntotal = 0\nsign = 1\nfor v in vals:\n    total = total + v\n    sign = -sign\nprint(total)\n",
+      "recorded_args": [
+        "10,1,10,1"
+      ],
+      "property_args": [
+        [
+          "5,5,5"
+        ],
+        [
+          "7,0,3"
+        ]
+      ],
+      "recorded_expected": "18\n",
+      "property_expected": [
+        "5\n",
+        "10\n"
+      ]
+    },
+    {
+      "id": "subchain-04",
+      "task": "subchain",
+      "family": "arithmetic",
+      "class": "sign_flip",
+      "channel": "L1",
+      "claim": "O primeiro elemento menos todos os seguintes, por ordem.",
+      "correct_src": "import sys\nvals = [int(x) for x in sys.argv[1].split(',')]\nacc = vals[0]\nfor v in vals[1:]:\n    acc = acc - v\nprint(acc)\n",
+      "defect_src": "import sys\nvals = [int(x) for x in sys.argv[1].split(',')]\nacc = vals[0]\nfor v in vals[1:]:\n    acc = acc - v\nprint(-acc)\n",
+      "recorded_args": [
+        "20,3,4,2"
+      ],
+      "property_args": [
+        [
+          "10,1,1"
+        ],
+        [
+          "5,0,5"
+        ]
+      ],
+      "recorded_expected": "11\n",
+      "property_expected": [
+        "8\n",
+        "0\n"
+      ]
+    },
+    {
+      "id": "countge-06",
+      "task": "countge",
+      "family": "counting",
+      "class": "duplicate_handling",
+      "channel": "L2",
+      "claim": "Quantos elementos são maiores ou iguais a 10, incluindo repetidos.",
+      "correct_src": "import sys\nvals = [int(x) for x in sys.argv[1].split(',')]\ncount = 0\nfor v in vals:\n    if v >= 10:\n        count = count + 1\nprint(count)\n",
+      "defect_src": "import sys\nvals = [int(x) for x in sys.argv[1].split(',')]\ncount = 0\nfor v in set(vals):\n    if v >= 10:\n        count = count + 1\nprint(count)\n",
+      "recorded_args": [
+        "5,12,7,20,30"
+      ],
+      "property_args": [
+        [
+          "10,10,4"
+        ],
+        [
+          "25,1,25"
+        ]
+      ],
+      "recorded_expected": "3\n",
+      "property_expected": [
+        "2\n",
+        "2\n"
+      ]
+    },
+    {
+      "id": "secondmax-01",
+      "task": "secondmax",
+      "family": "sorting",
+      "class": "duplicate_handling",
+      "channel": "L2",
+      "claim": "O segundo maior elemento (repetidos contam).",
+      "correct_src": "import sys\nvals = [int(x) for x in sys.argv[1].split(',')]\ns = sorted(vals)\nprint(s[-2])\n",
+      "defect_src": "import sys\nvals = [int(x) for x in sys.argv[1].split(',')]\ns = sorted(set(vals))\nprint(s[-2])\n",
+      "recorded_args": [
+        "1,9,4"
+      ],
+      "property_args": [
+        [
+          "9,9,1"
+        ],
+        [
+          "3,3,3,1"
+        ]
+      ],
+      "recorded_expected": "4\n",
+      "property_expected": [
+        "9\n",
+        "3\n"
+      ]
+    },
+    {
+      "id": "product-03",
+      "task": "product",
+      "family": "arithmetic",
+      "class": "sign_flip",
+      "channel": "L1",
+      "claim": "O produto de todos os elementos, incluindo repetidos.",
+      "correct_src": "import sys\nvals = [int(x) for x in sys.argv[1].split(',')]\ntotal = 1\nfor v in vals:\n    total = total * v\nprint(total)\n",
+      "defect_src": "import sys\nvals = [int(x) for x in sys.argv[1].split(',')]\ntotal = 1\nfor v in vals:\n    total = total * v\nprint(-total)\n",
+      "recorded_args": [
+        "2,3,4"
+      ],
+      "property_args": [
+        [
+          "5,5"
+        ],
+        [
+          "0,7,3"
+        ]
+      ],
+      "recorded_expected": "24\n",
+      "property_expected": [
+        "25\n",
+        "0\n"
+      ]
+    },
+    {
+      "id": "altsum-07",
+      "task": "altsum",
+      "family": "arithmetic",
+      "class": "constant_offset",
+      "channel": "L1",
+      "claim": "Soma alternada: primeiro menos o segundo mais o terceiro, etc.",
+      "correct_src": "import sys\nvals = [int(x) for x in sys.argv[1].split(',')]\ntotal = 0\nsign = 1\nfor v in vals:\n    total = total + sign * v\n    sign = -sign\nprint(total)\n",
+      "defect_src": "import sys\nvals = [int(x) for x in sys.argv[1].split(',')]\ntotal = 0\nsign = 1\nfor v in vals:\n    total = total + sign * v\n    sign = -sign\nprint(total + 1)\n",
+      "recorded_args": [
+        "10,1,10,1"
+      ],
+      "property_args": [
+        [
+          "5,5,5"
+        ],
+        [
+          "7,0,3"
+        ]
+      ],
+      "recorded_expected": "18\n",
+      "property_expected": [
+        "5\n",
+        "10\n"
+      ]
+    },
+    {
+      "id": "firstindex-04",
+      "task": "firstindex",
+      "family": "searching",
+      "class": "sentinel_value",
+      "channel": "L2",
+      "claim": "A posição (a começar em 0) da primeira ocorrência do alvo, ou -1 se não ocorrer.",
+      "correct_src": "import sys\nvals = [int(x) for x in sys.argv[1].split(',')]\ntarget = int(sys.argv[2])\nidx = -1\nfor i, v in enumerate(vals):\n    if v == target:\n        idx = i\n        break\nprint(idx)\n",
+      "defect_src": "import sys\nvals = [int(x) for x in sys.argv[1].split(',')]\ntarget = int(sys.argv[2])\nidx = 0\nfor i, v in enumerate(vals):\n    if v == target:\n        idx = i\n        break\nprint(idx)\n",
+      "recorded_args": [
+        "4,7,2,9",
+        "7"
+      ],
+      "property_args": [
+        [
+          "5,5,5",
+          "5"
+        ],
+        [
+          "1,2,3",
+          "8"
+        ]
+      ],
+      "recorded_expected": "1\n",
+      "property_expected": [
+        "0\n",
+        "-1\n"
+      ]
+    },
+    {
+      "id": "firstindex-02",
+      "task": "firstindex",
+      "family": "searching",
+      "class": "off_by_one",
+      "channel": "L1",
+      "claim": "A posição (a começar em 0) da primeira ocorrência do alvo, ou -1 se não ocorrer.",
+      "correct_src": "import sys\nvals = [int(x) for x in sys.argv[1].split(',')]\ntarget = int(sys.argv[2])\nidx = -1\nfor i, v in enumerate(vals):\n    if v == target:\n        idx = i\n        break\nprint(idx)\n",
+      "defect_src": "import sys\nvals = [int(x) for x in sys.argv[1].split(',')]\ntarget = int(sys.argv[2])\nidx = -1\nfor i, v in enumerate(vals):\n    if v == target:\n        idx = i + 1\n        break\nprint(idx)\n",
+      "recorded_args": [
+        "4,7,2,9",
+        "7"
+      ],
+      "property_args": [
+        [
+          "5,5,5",
+          "5"
+        ],
+        [
+          "1,2,3",
+          "8"
+        ]
+      ],
+      "recorded_expected": "1\n",
+      "property_expected": [
+        "0\n",
+        "-1\n"
+      ]
+    },
+    {
+      "id": "countocc-02",
+      "task": "countocc",
+      "family": "searching",
+      "class": "wrong_comparison",
+      "channel": "L1",
+      "claim": "Quantas vezes o alvo ocorre na lista.",
+      "correct_src": "import sys\nvals = [int(x) for x in sys.argv[1].split(',')]\ntarget = int(sys.argv[2])\ncount = 0\nfor v in vals:\n    if v == target:\n        count = count + 1\nprint(count)\n",
+      "defect_src": "import sys\nvals = [int(x) for x in sys.argv[1].split(',')]\ntarget = int(sys.argv[2])\ncount = 0\nfor v in vals:\n    if v >= target:\n        count = count + 1\nprint(count)\n",
+      "recorded_args": [
+        "2,5,8,3",
+        "2"
+      ],
+      "property_args": [
+        [
+          "7,1,7",
+          "7"
+        ],
+        [
+          "4,4,4",
+          "9"
+        ]
+      ],
+      "recorded_expected": "1\n",
+      "property_expected": [
+        "2\n",
+        "0\n"
+      ]
+    },
+    {
+      "id": "sortjoin-03",
+      "task": "sortjoin",
+      "family": "sorting",
+      "class": "off_by_one",
+      "channel": "L1",
+      "claim": "Os elementos ordenados por ordem crescente, separados por vírgulas.",
+      "correct_src": "import sys\nvals = [int(x) for x in sys.argv[1].split(',')]\nprint(','.join(str(x) for x in sorted(vals)))\n",
+      "defect_src": "import sys\nvals = [int(x) for x in sys.argv[1].split(',')]\nprint(','.join(str(x) for x in sorted(vals)[:-1]))\n",
+      "recorded_args": [
+        "4,1,3,2"
+      ],
+      "property_args": [
+        [
+          "5,5,1"
+        ],
+        [
+          "0,-2,7"
+        ]
+      ],
+      "recorded_expected": "1,2,3,4\n",
+      "property_expected": [
+        "1,5,5\n",
+        "-2,0,7\n"
+      ]
+    },
+    {
+      "id": "rangecount-02",
+      "task": "rangecount",
+      "family": "counting",
+      "class": "boundary_condition",
+      "channel": "L2",
+      "claim": "Quantos elementos estão entre 10 e 20, inclusive, incluindo repetidos.",
+      "correct_src": "import sys\nvals = [int(x) for x in sys.argv[1].split(',')]\ncount = 0\nfor v in vals:\n    if 10 <= v <= 20:\n        count = count + 1\nprint(count)\n",
+      "defect_src": "import sys\nvals = [int(x) for x in sys.argv[1].split(',')]\ncount = 0\nfor v in vals:\n    if 10 <= v < 20:\n        count = count + 1\nprint(count)\n",
+      "recorded_args": [
+        "5,15,25,18,30"
+      ],
+      "property_args": [
+        [
+          "10,20,1"
+        ],
+        [
+          "15,15,2"
+        ]
+      ],
+      "recorded_expected": "2\n",
+      "property_expected": [
+        "2\n",
+        "2\n"
+      ]
+    },
+    {
+      "id": "countocc-06",
+      "task": "countocc",
+      "family": "searching",
+      "class": "constant_offset",
+      "channel": "L1",
+      "claim": "Quantas vezes o alvo ocorre na lista.",
+      "correct_src": "import sys\nvals = [int(x) for x in sys.argv[1].split(',')]\ntarget = int(sys.argv[2])\ncount = 0\nfor v in vals:\n    if v == target:\n        count = count + 1\nprint(count)\n",
+      "defect_src": "import sys\nvals = [int(x) for x in sys.argv[1].split(',')]\ntarget = int(sys.argv[2])\ncount = 0\nfor v in vals:\n    if v == target:\n        count = count + 1\nprint(count + 1)\n",
+      "recorded_args": [
+        "2,5,8,3",
+        "2"
+      ],
+      "property_args": [
+        [
+          "7,1,7",
+          "7"
+        ],
+        [
+          "4,4,4",
+          "9"
+        ]
+      ],
+      "recorded_expected": "1\n",
+      "property_expected": [
+        "2\n",
+        "0\n"
+      ]
+    },
+    {
+      "id": "vowels-02",
+      "task": "vowels",
+      "family": "strings",
+      "class": "wrong_comparison",
+      "channel": "L1",
+      "claim": "Quantas vogais tem a cadeia, maiúsculas ou minúsculas.",
+      "correct_src": "import sys\ns = sys.argv[1]\ncount = 0\nfor ch in s:\n    if ch in 'aeiouAEIOU':\n        count = count + 1\nprint(count)\n",
+      "defect_src": "import sys\ns = sys.argv[1]\ncount = 0\nfor ch in s:\n    if ch not in 'aeiouAEIOU':\n        count = count + 1\nprint(count)\n",
+      "recorded_args": [
+        "abacaxi"
+      ],
+      "property_args": [
+        [
+          "AEIOU"
+        ],
+        [
+          "xyz"
+        ]
+      ],
+      "recorded_expected": "4\n",
+      "property_expected": [
+        "5\n",
+        "0\n"
+      ]
+    },
+    {
+      "id": "palindrome-03",
+      "task": "palindrome",
+      "family": "strings",
+      "class": "constant_output",
+      "channel": "L2",
+      "claim": "Se a cadeia é um palíndromo, ignorando maiúsculas/minúsculas.",
+      "correct_src": "import sys\ns = sys.argv[1]\nt = s.lower()\nprint('yes' if t == t[::-1] else 'no')\n",
+      "defect_src": "import sys\ns = sys.argv[1]\nt = s.lower()\nprint('yes')\n",
+      "recorded_args": [
+        "radar"
+      ],
+      "property_args": [
+        [
+          "Level"
+        ],
+        [
+          "casa"
+        ]
+      ],
+      "recorded_expected": "yes\n",
+      "property_expected": [
+        "yes\n",
+        "no\n"
+      ]
+    },
+    {
+      "id": "sortjoin-01",
+      "task": "sortjoin",
+      "family": "sorting",
+      "class": "wrong_order",
+      "channel": "L1",
+      "claim": "Os elementos ordenados por ordem crescente, separados por vírgulas.",
+      "correct_src": "import sys\nvals = [int(x) for x in sys.argv[1].split(',')]\nprint(','.join(str(x) for x in sorted(vals)))\n",
+      "defect_src": "import sys\nvals = [int(x) for x in sys.argv[1].split(',')]\nprint(','.join(str(x) for x in sorted(vals, reverse=True)))\n",
+      "recorded_args": [
+        "4,1,3,2"
+      ],
+      "property_args": [
+        [
+          "5,5,1"
+        ],
+        [
+          "0,-2,7"
+        ]
+      ],
+      "recorded_expected": "1,2,3,4\n",
+      "property_expected": [
+        "1,5,5\n",
+        "-2,0,7\n"
+      ]
+    },
+    {
+      "id": "longestword-03",
+      "task": "longestword",
+      "family": "strings",
+      "class": "off_by_one",
+      "channel": "L2",
+      "claim": "O comprimento da palavra mais longa.",
+      "correct_src": "import sys\nwords = sys.argv[1].split()\nbest = 0\nfor w in words:\n    if len(w) > best:\n        best = len(w)\nprint(best)\n",
+      "defect_src": "import sys\nwords = sys.argv[1].split()\nbest = 0\nfor w in words:\n    if len(w) - 1 > best:\n        best = len(w)\nprint(best)\n",
+      "recorded_args": [
+        "o sol brilha"
+      ],
+      "property_args": [
+        [
+          "aa  bb"
+        ],
+        [
+          "x yy zzz"
+        ],
+        [
+          "a b"
+        ]
+      ],
+      "recorded_expected": "6\n",
+      "property_expected": [
+        "2\n",
+        "3\n",
+        "1\n"
+      ]
+    },
+    {
+      "id": "sortjoin-02",
+      "task": "sortjoin",
+      "family": "sorting",
+      "class": "duplicate_handling",
+      "channel": "L2",
+      "claim": "Os elementos ordenados por ordem crescente, separados por vírgulas.",
+      "correct_src": "import sys\nvals = [int(x) for x in sys.argv[1].split(',')]\nprint(','.join(str(x) for x in sorted(vals)))\n",
+      "defect_src": "import sys\nvals = [int(x) for x in sys.argv[1].split(',')]\nprint(','.join(str(x) for x in sorted(set(vals))))\n",
+      "recorded_args": [
+        "4,1,3,2"
+      ],
+      "property_args": [
+        [
+          "5,5,1"
+        ],
+        [
+          "0,-2,7"
+        ]
+      ],
+      "recorded_expected": "1,2,3,4\n",
+      "property_expected": [
+        "1,5,5\n",
+        "-2,0,7\n"
+      ]
+    },
+    {
+      "id": "sumsq-07",
+      "task": "sumsq",
+      "family": "arithmetic",
+      "class": "stale_output",
+      "channel": "L1",
+      "claim": "A soma dos quadrados de todos os elementos, incluindo repetidos.",
+      "correct_src": "import sys\nvals = [int(x) for x in sys.argv[1].split(',')]\ntotal = 0\nfor v in vals:\n    total = total + v * v\nprint(total)\n",
+      "defect_src": "import sys\nvals = [int(x) for x in sys.argv[1].split(',')]\ntotal = 0\nfor v in vals:\n    prev = total\n    total = total + v * v\nprint(prev)\n",
+      "recorded_args": [
+        "1,2,3,4"
+      ],
+      "property_args": [
+        [
+          "2,2,3"
+        ],
+        [
+          "0,5,0"
+        ]
+      ],
+      "recorded_expected": "30\n",
+      "property_expected": [
+        "17\n",
+        "25\n"
+      ]
+    },
+    {
+      "id": "altsum-04",
+      "task": "altsum",
+      "family": "arithmetic",
+      "class": "stale_output",
+      "channel": "L1",
+      "claim": "Soma alternada: primeiro menos o segundo mais o terceiro, etc.",
+      "correct_src": "import sys\nvals = [int(x) for x in sys.argv[1].split(',')]\ntotal = 0\nsign = 1\nfor v in vals:\n    total = total + sign * v\n    sign = -sign\nprint(total)\n",
+      "defect_src": "import sys\nvals = [int(x) for x in sys.argv[1].split(',')]\ntotal = 0\nsign = 1\nfor v in vals:\n    prev = total\n    total = total + sign * v\n    sign = -sign\nprint(prev)\n",
+      "recorded_args": [
+        "10,1,10,1"
+      ],
+      "property_args": [
+        [
+          "5,5,5"
+        ],
+        [
+          "7,0,3"
+        ]
+      ],
+      "recorded_expected": "18\n",
+      "property_expected": [
+        "5\n",
+        "10\n"
+      ]
+    },
+    {
+      "id": "reverse-04",
+      "task": "reverse",
+      "family": "strings",
+      "class": "missing_element",
+      "channel": "L1",
+      "claim": "A cadeia invertida.",
+      "correct_src": "import sys\ns = sys.argv[1]\nprint(s[::-1])\n",
+      "defect_src": "import sys\ns = sys.argv[1]\nprint(s[::-1][1:])\n",
+      "recorded_args": [
+        "casa"
+      ],
+      "property_args": [
+        [
+          "sol"
+        ],
+        [
+          "lua"
+        ]
+      ],
+      "recorded_expected": "asac\n",
+      "property_expected": [
+        "los\n",
+        "aul\n"
+      ]
+    },
+    {
+      "id": "wordcount-03",
+      "task": "wordcount",
+      "family": "strings",
+      "class": "off_by_one",
+      "channel": "L1",
+      "claim": "Quantas palavras tem a cadeia (espaços repetidos contam como um separador).",
+      "correct_src": "import sys\ns = sys.argv[1]\nprint(len(s.split()))\n",
+      "defect_src": "import sys\ns = sys.argv[1]\nprint(len(s.split()[:-1]))\n",
+      "recorded_args": [
+        "o ceu esta azul"
+      ],
+      "property_args": [
+        [
+          "um  dois"
+        ],
+        [
+          "palavra"
+        ]
+      ],
+
+      "recorded_expected": "4\n",
+      "property_expected": [
+        "2\n",
+        "1\n"
+      ]
+    },
+    {
+      "id": "median-03",
+      "task": "median",
+      "family": "sorting",
+      "class": "off_by_one",
+      "channel": "L1",
+      "claim": "O elemento do meio depois de ordenar (o do meio superior, se a contagem for par).",
+      "correct_src": "import sys\nvals = [int(x) for x in sys.argv[1].split(',')]\ns = sorted(vals)\nn = len(s)\nprint(s[n // 2])\n",
+      "defect_src": "import sys\nvals = [int(x) for x in sys.argv[1].split(',')]\ns = sorted(vals)\nn = len(s)\nprint(s[n // 2 + 1])\n",
+      "recorded_args": [
+        "5,1,3"
+      ],
+      "property_args": [
+        [
+          "4,1,3,2"
+        ],
+        [
+          "9,9,1"
+        ]
+      ],
+      "recorded_expected": "3\n",
+      "property_expected": [
+        "3\n",
+        "9\n"
+      ]
+    },
+    {
+      "id": "maxdiff-01",
+      "task": "maxdiff",
+      "family": "sorting",
+      "class": "swapped_vars",
+      "channel": "L1",
+      "claim": "A diferença entre o maior e o menor elemento.",
+      "correct_src": "import sys\nvals = [int(x) for x in sys.argv[1].split(',')]\nhi = vals[0]\nlo = vals[0]\nfor v in vals[1:]:\n    if v > hi:\n        hi = v\n    if v < lo:\n        lo = v\nprint(hi - lo)\n",
+      "defect_src": "import sys\nvals = [int(x) for x in sys.argv[1].split(',')]\nhi = vals[0]\nlo = vals[0]\nfor v in vals[1:]:\n    if v > hi:\n        hi = v\n    if v < lo:\n        lo = v\nprint(lo - hi)\n",
+      "recorded_args": [
+        "3,9,1,7"
+      ],
+      "property_args": [
+        [
+          "5,5,5"
+        ],
+        [
+          "-4,0,4"
+        ]
+      ],
+      "recorded_expected": "8\n",
+      "property_expected": [
+        "0\n",
+        "8\n"
+      ]
+    },
+    {
+      "id": "subchain-02",
+      "task": "subchain",
+      "family": "arithmetic",
+      "class": "wrong_operator",
+      "channel": "L1",
+      "claim": "O primeiro elemento menos todos os seguintes, por ordem.",
+      "correct_src": "import sys\nvals = [int(x) for x in sys.argv[1].split(',')]\nacc = vals[0]\nfor v in vals[1:]:\n    acc = acc - v\nprint(acc)\n",
+      "defect_src": "import sys\nvals = [int(x) for x in sys.argv[1].split(',')]\nacc = vals[0]\nfor v in vals[1:]:\n    acc = acc + v\nprint(acc)\n",
+      "recorded_args": [
+        "20,3,4,2"
+      ],
+      "property_args": [
+        [
+          "10,1,1"
+        ],
+        [
+          "5,0,5"
+        ]
+      ],
+      "recorded_expected": "11\n",
+      "property_expected": [
+        "8\n",
+        "0\n"
+      ]
+    },
+    {
+      "id": "vowels-03",
+      "task": "vowels",
+      "family": "strings",
+      "class": "off_by_one",
+      "channel": "L1",
+      "claim": "Quantas vogais tem a cadeia, maiúsculas ou minúsculas.",
+      "correct_src": "import sys\ns = sys.argv[1]\ncount = 0\nfor ch in s:\n    if ch in 'aeiouAEIOU':\n        count = count + 1\nprint(count)\n",
+      "defect_src": "import sys\ns = sys.argv[1]\ncount = 0\nfor ch in s[:-1]:\n    if ch in 'aeiouAEIOU':\n        count = count + 1\nprint(count)\n",
+      "recorded_args": [
+        "abacaxi"
+      ],
+      "property_args": [
+        [
+          "AEIOU"
+        ],
+        [
+          "xyz"
+        ]
+      ],
+      "recorded_expected": "4\n",
+      "property_expected": [
+        "5\n",
+        "0\n"
+      ]
+    },
+    {
+      "id": "average-07",
+      "task": "average",
+      "family": "arithmetic",
+      "class": "duplicate_handling",
+      "channel": "L2",
+      "claim": "A média aritmética dos elementos, com duas casas decimais, incluindo repetidos.",
+      "correct_src": "import sys\nvals = [int(x) for x in sys.argv[1].split(',')]\ntotal = 0\nfor v in vals:\n    total = total + v\nprint(f'{total / len(vals):.2f}')\n",
+      "defect_src": "import sys\nvals = [int(x) for x in sys.argv[1].split(',')]\ntotal = 0\nfor v in set(vals):\n    total = total + v\nprint(f'{total / len(vals):.2f}')\n",
+      "recorded_args": [
+        "2,4,6"
+      ],
+      "property_args": [
+        [
+          "1,2"
+        ],
+        [
+          "3,3,6"
+        ]
+      ],
+      "recorded_expected": "4.00\n",
+      "property_expected": [
+        "1.50\n",
+        "4.00\n"
+      ]
+    },
+    {
+      "id": "countocc-03",
+      "task": "countocc",
+      "family": "searching",
+      "class": "off_by_one",
+      "channel": "L2",
+      "claim": "Quantas vezes o alvo ocorre na lista.",
+      "correct_src": "import sys\nvals = [int(x) for x in sys.argv[1].split(',')]\ntarget = int(sys.argv[2])\ncount = 0\nfor v in vals:\n    if v == target:\n        count = count + 1\nprint(count)\n",
+      "defect_src": "import sys\nvals = [int(x) for x in sys.argv[1].split(',')]\ntarget = int(sys.argv[2])\ncount = 0\nfor v in vals[:-1]:\n    if v == target:\n        count = count + 1\nprint(count)\n",
+      "recorded_args": [
+        "2,5,8,3",
+        "2"
+      ],
+      "property_args": [
+        [
+          "7,1,7",
+          "7"
+        ],
+        [
+          "4,4,4",
+          "9"
+        ]
+      ],
+      "recorded_expected": "1\n",
+      "property_expected": [
+        "2\n",
+        "0\n"
+      ]
+    },
+    {
+      "id": "sumsq-01",
+      "task": "sumsq",
+      "family": "arithmetic",
+      "class": "wrong_operator",
+      "channel": "L1",
+      "claim": "A soma dos quadrados de todos os elementos, incluindo repetidos.",
+      "correct_src": "import sys\nvals = [int(x) for x in sys.argv[1].split(',')]\ntotal = 0\nfor v in vals:\n    total = total + v * v\nprint(total)\n",
+      "defect_src": "import sys\nvals = [int(x) for x in sys.argv[1].split(',')]\ntotal = 0\nfor v in vals:\n    total = total + v + v\nprint(total)\n",
+      "recorded_args": [
+        "1,2,3,4"
+      ],
+      "property_args": [
+        [
+          "2,2,3"
+        ],
+        [
+          "0,5,0"
+        ]
+      ],
+      "recorded_expected": "30\n",
+      "property_expected": [
+        "17\n",
+        "25\n"
+      ]
+    },
+    {
+      "id": "counteven-03",
+      "task": "counteven",
+      "family": "counting",
+      "class": "wrong_initial",
+      "channel": "L1",
+      "claim": "Quantos elementos são pares (o zero conta como par), incluindo repetidos.",
+      "correct_src": "import sys\nvals = [int(x) for x in sys.argv[1].split(',')]\ncount = 0\nfor v in vals:\n    if v % 2 == 0:\n        count = count + 1\nprint(count)\n",
+      "defect_src": "import sys\nvals = [int(x) for x in sys.argv[1].split(',')]\ncount = 1\nfor v in vals:\n    if v % 2 == 0:\n        count = count + 1\nprint(count)\n",
+      "recorded_args": [
+        "1,2,3,4,5,6,8"
+      ],
+      "property_args": [
+        [
+          "2,2,8"
+        ],
+        [
+          "0,3,7"
+        ]
+      ],
+      "recorded_expected": "4\n",
+      "property_expected": [
+        "3\n",
+        "1\n"
+      ]
+    },
+    {
+      "id": "rangecount-05",
+      "task": "rangecount",
+      "family": "counting",
+      "class": "constant_offset",
+      "channel": "L1",
+      "claim": "Quantos elementos estão entre 10 e 20, inclusive, incluindo repetidos.",
+      "correct_src": "import sys\nvals = [int(x) for x in sys.argv[1].split(',')]\ncount = 0\nfor v in vals:\n    if 10 <= v <= 20:\n        count = count + 1\nprint(count)\n",
+      "defect_src": "import sys\nvals = [int(x) for x in sys.argv[1].split(',')]\ncount = 0\nfor v in vals:\n    if 10 <= v <= 20:\n        count = count + 1\nprint(count + 1)\n",
+      "recorded_args": [
+        "5,15,25,18,30"
+      ],
+      "property_args": [
+        [
+          "10,20,1"
+        ],
+        [
+          "15,15,2"
+        ]
+      ],
+      "recorded_expected": "2\n",
+      "property_expected": [
+        "2\n",
+        "2\n"
+      ]
+    },
+    {
+      "id": "countge-05",
+      "task": "countge",
+      "family": "counting",
+      "class": "stale_output",
+      "channel": "L1",
+      "claim": "Quantos elementos são maiores ou iguais a 10, incluindo repetidos.",
+      "correct_src": "import sys\nvals = [int(x) for x in sys.argv[1].split(',')]\ncount = 0\nfor v in vals:\n    if v >= 10:\n        count = count + 1\nprint(count)\n",
+      "defect_src": "import sys\nvals = [int(x) for x in sys.argv[1].split(',')]\ncount = 0\nfor v in vals:\n    if v >= 10:\n        prev = count\n        count = count + 1\nprint(prev)\n",
+      "recorded_args": [
+        "5,12,7,20,30"
+      ],
+      "property_args": [
+        [
+          "10,10,4"
+        ],
+        [
+          "25,1,25"
+        ]
+      ],
+      "recorded_expected": "3\n",
+      "property_expected": [
+        "2\n",
+        "2\n"
+      ]
+    },
+    {
+      "id": "longestword-06",
+      "task": "longestword",
+      "family": "strings",
+      "class": "wrong_aggregation",
+      "channel": "L1",
+      "claim": "O comprimento da palavra mais longa.",
+      "correct_src": "import sys\nwords = sys.argv[1].split()\nbest = 0\nfor w in words:\n    if len(w) > best:\n        best = len(w)\nprint(best)\n",
+      "defect_src": "import sys\nwords = sys.argv[1].split()\nbest = 0\nfor w in words:\n    if len(w) > best:\n        best = len(w)\nprint(len(words[0]))\n",
+      "recorded_args": [
+        "o sol brilha"
+      ],
+      "property_args": [
+        [
+          "aa  bb"
+        ],
+        [
+          "x yy zzz"
+        ],
+        [
+          "a b"
+        ]
+      ],
+      "recorded_expected": "6\n",
+      "property_expected": [
+        "2\n",
+        "3\n",
+        "1\n"
+      ]
+    },
+    {
+      "id": "maxdiff-02",
+      "task": "maxdiff",
+      "family": "sorting",
+      "class": "wrong_operator",
+      "channel": "L1",
+      "claim": "A diferença entre o maior e o menor elemento.",
+      "correct_src": "import sys\nvals = [int(x) for x in sys.argv[1].split(',')]\nhi = vals[0]\nlo = vals[0]\nfor v in vals[1:]:\n    if v > hi:\n        hi = v\n    if v < lo:\n        lo = v\nprint(hi - lo)\n",
+      "defect_src": "import sys\nvals = [int(x) for x in sys.argv[1].split(',')]\nhi = vals[0]\nlo = vals[0]\nfor v in vals[1:]:\n    if v > hi:\n        hi = v\n    if v < lo:\n        lo = v\nprint(hi + lo)\n",
+      "recorded_args": [
+        "3,9,1,7"
+      ],
+      "property_args": [
+        [
+          "5,5,5"
+        ],
+        [
+          "-4,0,4"
+        ]
+      ],
+      "recorded_expected": "8\n",
+      "property_expected": [
+        "0\n",
+        "8\n"
+      ]
+    },
+    {
+      "id": "dotprod-06",
+      "task": "dotprod",
+      "family": "arithmetic",
+      "class": "sign_flip",
+      "channel": "L1",
+      "claim": "Produto interno das duas listas, elemento a elemento.",
+      "correct_src": "import sys\na = [int(x) for x in sys.argv[1].split(',')]\nb = [int(x) for x in sys.argv[2].split(',')]\ntotal = 0\nfor i in range(len(a)):\n    total = total + a[i] * b[i]\nprint(total)\n",
+      "defect_src": "import sys\na = [int(x) for x in sys.argv[1].split(',')]\nb = [int(x) for x in sys.argv[2].split(',')]\ntotal = 0\nfor i in range(len(a)):\n    total = total + a[i] * b[i]\nprint(-total)\n",
+      "recorded_args": [
+        "1,2,3",
+        "4,5,6"
+      ],
+      "property_args": [
+        [
+          "2,2",
+          "3,3"
+        ],
+        [
+          "0,5",
+          "7,1"
+        ]
+      ],
+      "recorded_expected": "32\n",
+      "property_expected": [
+        "12\n",
+        "5\n"
+      ]
+    },
+    {
+      "id": "sumsq-02",
+      "task": "sumsq",
+      "family": "arithmetic",
+      "class": "wrong_initial",
+      "channel": "L1",
+      "claim": "A soma dos quadrados de todos os elementos, incluindo repetidos.",
+      "correct_src": "import sys\nvals = [int(x) for x in sys.argv[1].split(',')]\ntotal = 0\nfor v in vals:\n    total = total + v * v\nprint(total)\n",
+      "defect_src": "import sys\nvals = [int(x) for x in sys.argv[1].split(',')]\ntotal = 1\nfor v in vals:\n    total = total + v * v\nprint(total)\n",
+      "recorded_args": [
+        "1,2,3,4"
+      ],
+      "property_args": [
+        [
+          "2,2,3"
+        ],
+        [
+          "0,5,0"
+        ]
+      ],
+      "recorded_expected": "30\n",
+      "property_expected": [
+        "17\n",
+        "25\n"
+      ]
+    },
+    {
+      "id": "maxdiff-07",
+      "task": "maxdiff",
+      "family": "sorting",
+      "class": "sign_flip",
+      "channel": "L1",
+      "claim": "A diferença entre o maior e o menor elemento.",
+      "correct_src": "import sys\nvals = [int(x) for x in sys.argv[1].split(',')]\nhi = vals[0]\nlo = vals[0]\nfor v in vals[1:]:\n    if v > hi:\n        hi = v\n    if v < lo:\n        lo = v\nprint(hi - lo)\n",
+      "defect_src": "import sys\nvals = [int(x) for x in sys.argv[1].split(',')]\nhi = vals[0]\nlo = vals[0]\nfor v in vals[1:]:\n    if v > hi:\n        hi = v\n    if v < lo:\n        lo = v\nprint(-(hi - lo))\n",
+      "recorded_args": [
+        "3,9,1,7"
+      ],
+      "property_args": [
+        [
+          "5,5,5"
+        ],
+        [
+          "-4,0,4"
+        ]
+      ],
+      "recorded_expected": "8\n",
+      "property_expected": [
+        "0\n",
+        "8\n"
+      ]
+    },
+    {
+      "id": "sumsq-04",
+      "task": "sumsq",
+      "family": "arithmetic",
+      "class": "constant_offset",
+      "channel": "L1",
+      "claim": "A soma dos quadrados de todos os elementos, incluindo repetidos.",
+      "correct_src": "import sys\nvals = [int(x) for x in sys.argv[1].split(',')]\ntotal = 0\nfor v in vals:\n    total = total + v * v\nprint(total)\n",
+      "defect_src": "import sys\nvals = [int(x) for x in sys.argv[1].split(',')]\ntotal = 0\nfor v in vals:\n    total = total + v * v\nprint(total + 1)\n",
+      "recorded_args": [
+        "1,2,3,4"
+      ],
+      "property_args": [
+        [
+          "2,2,3"
+        ],
+        [
+          "0,5,0"
+        ]
+      ],
+      "recorded_expected": "30\n",
+      "property_expected": [
+        "17\n",
+        "25\n"
+      ]
+    },
+    {
+      "id": "countocc-04",
+      "task": "countocc",
+      "family": "searching",
+      "class": "wrong_initial",
+      "channel": "L1",
+      "claim": "Quantas vezes o alvo ocorre na lista.",
+      "correct_src": "import sys\nvals = [int(x) for x in sys.argv[1].split(',')]\ntarget = int(sys.argv[2])\ncount = 0\nfor v in vals:\n    if v == target:\n        count = count + 1\nprint(count)\n",
+      "defect_src": "import sys\nvals = [int(x) for x in sys.argv[1].split(',')]\ntarget = int(sys.argv[2])\ncount = 1\nfor v in vals:\n    if v == target:\n        count = count + 1\nprint(count)\n",
+      "recorded_args": [
+        "2,5,8,3",
+        "2"
+      ],
+      "property_args": [
+        [
+          "7,1,7",
+          "7"
+        ],
+        [
+          "4,4,4",
+          "9"
+        ]
+      ],
+      "recorded_expected": "1\n",
+      "property_expected": [
+        "2\n",
+        "0\n"
+      ]
+    },
+    {
+      "id": "rangecount-07",
+      "task": "rangecount",
+      "family": "counting",
+      "class": "missing_element",
+      "channel": "L2",
+      "claim": "Quantos elementos estão entre 10 e 20, inclusive, incluindo repetidos.",
+      "correct_src": "import sys\nvals = [int(x) for x in sys.argv[1].split(',')]\ncount = 0\nfor v in vals:\n    if 10 <= v <= 20:\n        count = count + 1\nprint(count)\n",
+      "defect_src": "import sys\nvals = [int(x) for x in sys.argv[1].split(',')]\ncount = 0\nfor v in vals[1:]:\n    if 10 <= v <= 20:\n        count = count + 1\nprint(count)\n",
+      "recorded_args": [
+        "5,15,25,18,30"
+      ],
+      "property_args": [
+        [
+          "10,20,1"
+        ],
+        [
+          "15,15,2"
+        ]
+      ],
+      "recorded_expected": "2\n",
+      "property_expected": [
+        "2\n",
+        "2\n"
+      ]
+    },
+    {
+      "id": "altsum-05",
+      "task": "altsum",
+      "family": "arithmetic",
+      "class": "wrong_initial",
+      "channel": "L1",
+      "claim": "Soma alternada: primeiro menos o segundo mais o terceiro, etc.",
+      "correct_src": "import sys\nvals = [int(x) for x in sys.argv[1].split(',')]\ntotal = 0\nsign = 1\nfor v in vals:\n    total = total + sign * v\n    sign = -sign\nprint(total)\n",
+      "defect_src": "import sys\nvals = [int(x) for x in sys.argv[1].split(',')]\ntotal = 1\nsign = 1\nfor v in vals:\n    total = total + sign * v\n    sign = -sign\nprint(total)\n",
+      "recorded_args": [
+        "10,1,10,1"
+      ],
+      "property_args": [
+        [
+          "5,5,5"
+        ],
+        [
+          "7,0,3"
+        ]
+      ],
+      "recorded_expected": "18\n",
+      "property_expected": [
+        "5\n",
+        "10\n"
+      ]
+    },
+    {
+      "id": "counteven-01",
+      "task": "counteven",
+      "family": "counting",
+      "class": "wrong_comparison",
+      "channel": "L1",
+      "claim": "Quantos elementos são pares (o zero conta como par), incluindo repetidos.",
+      "correct_src": "import sys\nvals = [int(x) for x in sys.argv[1].split(',')]\ncount = 0\nfor v in vals:\n    if v % 2 == 0:\n        count = count + 1\nprint(count)\n",
+      "defect_src": "import sys\nvals = [int(x) for x in sys.argv[1].split(',')]\ncount = 0\nfor v in vals:\n    if v % 2 == 1:\n        count = count + 1\nprint(count)\n",
+      "recorded_args": [
+        "1,2,3,4,5,6,8"
+      ],
+      "property_args": [
+        [
+          "2,2,8"
+        ],
+        [
+          "0,3,7"
+        ]
+      ],
+      "recorded_expected": "4\n",
+      "property_expected": [
+        "3\n",
+        "1\n"
+      ]
+    },
+    {
+      "id": "firstindex-01",
+      "task": "firstindex",
+      "family": "searching",
+      "class": "tie_break",
+      "channel": "L2",
+      "claim": "A posição (a começar em 0) da primeira ocorrência do alvo, ou -1 se não ocorrer.",
+      "correct_src": "import sys\nvals = [int(x) for x in sys.argv[1].split(',')]\ntarget = int(sys.argv[2])\nidx = -1\nfor i, v in enumerate(vals):\n    if v == target:\n        idx = i\n        break\nprint(idx)\n",
+      "defect_src": "import sys\nvals = [int(x) for x in sys.argv[1].split(',')]\ntarget = int(sys.argv[2])\nidx = -1\nfor i, v in enumerate(vals):\n    if v == target:\n        idx = i\nprint(idx)\n",
+      "recorded_args": [
+        "4,7,2,9",
+        "7"
+      ],
+      "property_args": [
+        [
+          "5,5,5",
+          "5"
+        ],
+        [
+          "1,2,3",
+          "8"
+        ]
+      ],
+      "recorded_expected": "1\n",
+      "property_expected": [
+        "0\n",
+        "-1\n"
+      ]
+    },
+    {
+      "id": "longestword-02",
+      "task": "longestword",
+      "family": "strings",
+      "class": "stale_output",
+      "channel": "L1",
+      "claim": "O comprimento da palavra mais longa.",
+      "correct_src": "import sys\nwords = sys.argv[1].split()\nbest = 0\nfor w in words:\n    if len(w) > best:\n        best = len(w)\nprint(best)\n",
+      "defect_src": "import sys\nwords = sys.argv[1].split()\nbest = 0\nfor w in words:\n    if len(w) > best:\n        prev = best\n        best = len(w)\nprint(prev)\n",
+      "recorded_args": [
+        "o sol brilha"
+      ],
+      "property_args": [
+        [
+          "aa  bb"
+        ],
+        [
+          "x yy zzz"
+        ],
+        [
+          "a b"
+        ]
+      ],
+      "recorded_expected": "6\n",
+      "property_expected": [
+        "2\n",
+        "3\n",
+        "1\n"
+      ]
+    },
+    {
+      "id": "sortjoin-04",
+      "task": "sortjoin",
+      "family": "sorting",
+      "class": "wrong_key",
+      "channel": "L2",
+      "claim": "Os elementos ordenados por ordem crescente, separados por vírgulas.",
+      "correct_src": "import sys\nvals = [int(x) for x in sys.argv[1].split(',')]\nprint(','.join(str(x) for x in sorted(vals)))\n",
+      "defect_src": "import sys\nvals = [int(x) for x in sys.argv[1].split(',')]\nprint(','.join(str(x) for x in sorted(vals, key=abs)))\n",
+      "recorded_args": [
+        "4,1,3,2"
+      ],
+      "property_args": [
+        [
+          "5,5,1"
+        ],
+        [
+          "0,-2,7"
+        ]
+      ],
+      "recorded_expected": "1,2,3,4\n",
+      "property_expected": [
+        "1,5,5\n",
+        "-2,0,7\n"
+      ]
+    },
+    {
+      "id": "countge-01",
+      "task": "countge",
+      "family": "counting",
+      "class": "boundary_condition",
+      "channel": "L2",
+      "claim": "Quantos elementos são maiores ou iguais a 10, incluindo repetidos.",
+      "correct_src": "import sys\nvals = [int(x) for x in sys.argv[1].split(',')]\ncount = 0\nfor v in vals:\n    if v >= 10:\n        count = count + 1\nprint(count)\n",
+      "defect_src": "import sys\nvals = [int(x) for x in sys.argv[1].split(',')]\ncount = 0\nfor v in vals:\n    if v > 10:\n        count = count + 1\nprint(count)\n",
+      "recorded_args": [
+        "5,12,7,20,30"
+      ],
+      "property_args": [
+        [
+          "10,10,4"
+        ],
+        [
+          "25,1,25"
+        ]
+      ],
+      "recorded_expected": "3\n",
+      "property_expected": [
+        "2\n",
+        "2\n"
+      ]
+    },
+    {
+      "id": "vowels-04",
+      "task": "vowels",
+      "family": "strings",
+      "class": "wrong_initial",
+      "channel": "L1",
+      "claim": "Quantas vogais tem a cadeia, maiúsculas ou minúsculas.",
+      "correct_src": "import sys\ns = sys.argv[1]\ncount = 0\nfor ch in s:\n    if ch in 'aeiouAEIOU':\n        count = count + 1\nprint(count)\n",
+      "defect_src": "import sys\ns = sys.argv[1]\ncount = 1\nfor ch in s:\n    if ch in 'aeiouAEIOU':\n        count = count + 1\nprint(count)\n",
+      "recorded_args": [
+        "abacaxi"
+      ],
+      "property_args": [
+        [
+          "AEIOU"
+        ],
+        [
+          "xyz"
+        ]
+      ],
+      "recorded_expected": "4\n",
+      "property_expected": [
+        "5\n",
+        "0\n"
+      ]
+    },
+    {
+      "id": "median-05",
+      "task": "median",
+      "family": "sorting",
+      "class": "stale_output",
+      "channel": "L1",
+      "claim": "O elemento do meio depois de ordenar (o do meio superior, se a contagem for par).",
+      "correct_src": "import sys\nvals = [int(x) for x in sys.argv[1].split(',')]\ns = sorted(vals)\nn = len(s)\nprint(s[n // 2])\n",
+      "defect_src": "import sys\nvals = [int(x) for x in sys.argv[1].split(',')]\ns = sorted(vals)\nn = len(s)\nprint(s[0])\n",
+      "recorded_args": [
+        "5,1,3"
+      ],
+      "property_args": [
+        [
+          "4,1,3,2"
+        ],
+        [
+          "9,9,1"
+        ]
+      ],
+      "recorded_expected": "3\n",
+      "property_expected": [
+        "3\n",
+        "9\n"
+      ]
+    },
+    {
+      "id": "product-04",
+      "task": "product",
+      "family": "arithmetic",
+      "class": "constant_offset",
+      "channel": "L1",
+      "claim": "O produto de todos os elementos, incluindo repetidos.",
+      "correct_src": "import sys\nvals = [int(x) for x in sys.argv[1].split(',')]\ntotal = 1\nfor v in vals:\n    total = total * v\nprint(total)\n",
+      "defect_src": "import sys\nvals = [int(x) for x in sys.argv[1].split(',')]\ntotal = 1\nfor v in vals:\n    total = total * v\nprint(total + 1)\n",
+      "recorded_args": [
+        "2,3,4"
+      ],
+      "property_args": [
+        [
+          "5,5"
+        ],
+        [
+          "0,7,3"
+        ]
+      ],
+      "recorded_expected": "24\n",
+      "property_expected": [
+        "25\n",
+        "0\n"
+      ]
+    },
+    {
+      "id": "sumsq-06",
+      "task": "sumsq",
+      "family": "arithmetic",
+      "class": "missing_element",
+      "channel": "L1",
+      "claim": "A soma dos quadrados de todos os elementos, incluindo repetidos.",
+      "correct_src": "import sys\nvals = [int(x) for x in sys.argv[1].split(',')]\ntotal = 0\nfor v in vals:\n    total = total + v * v\nprint(total)\n",
+      "defect_src": "import sys\nvals = [int(x) for x in sys.argv[1].split(',')]\ntotal = 0\nfor v in vals[1:]:\n    total = total + v * v\nprint(total)\n",
+      "recorded_args": [
+        "1,2,3,4"
+      ],
+      "property_args": [
+        [
+          "2,2,3"
+        ],
+        [
+          "0,5,0"
+        ]
+      ],
+      "recorded_expected": "30\n",
+      "property_expected": [
+        "17\n",
+        "25\n"
+      ]
+    },
+    {
+      "id": "dotprod-07",
+      "task": "dotprod",
+      "family": "arithmetic",
+      "class": "missing_element",
+      "channel": "L1",
+      "claim": "Produto interno das duas listas, elemento a elemento.",
+      "correct_src": "import sys\na = [int(x) for x in sys.argv[1].split(',')]\nb = [int(x) for x in sys.argv[2].split(',')]\ntotal = 0\nfor i in range(len(a)):\n    total = total + a[i] * b[i]\nprint(total)\n",
+      "defect_src": "import sys\na = [int(x) for x in sys.argv[1].split(',')]\nb = [int(x) for x in sys.argv[2].split(',')]\ntotal = 0\nfor i in range(1, len(a)):\n    total = total + a[i] * b[i]\nprint(total)\n",
+      "recorded_args": [
+        "1,2,3",
+        "4,5,6"
+      ],
+      "property_args": [
+        [
+          "2,2",
+          "3,3"
+        ],
+        [
+          "0,5",
+          "7,1"
+        ]
+      ],
+      "recorded_expected": "32\n",
+      "property_expected": [
+        "12\n",
+        "5\n"
+      ]
+    },
+    {
+      "id": "reverse-05",
+      "task": "reverse",
+      "family": "strings",
+      "class": "wrong_order",
+      "channel": "L1",
+      "claim": "A cadeia invertida.",
+      "correct_src": "import sys\ns = sys.argv[1]\nprint(s[::-1])\n",
+      "defect_src": "import sys\ns = sys.argv[1]\nprint(''.join(sorted(s)))\n",
+      "recorded_args": [
+        "casa"
+      ],
+      "property_args": [
+        [
+          "sol"
+        ],
+        [
+          "lua"
+        ]
+      ],
+      "recorded_expected": "asac\n",
+      "property_expected": [
+        "los\n",
+        "aul\n"
+      ]
+    },
+    {
+      "id": "palindrome-04",
+      "task": "palindrome",
+      "family": "strings",
+      "class": "off_by_one",
+      "channel": "L1",
+      "claim": "Se a cadeia é um palíndromo, ignorando maiúsculas/minúsculas.",
+      "correct_src": "import sys\ns = sys.argv[1]\nt = s.lower()\nprint('yes' if t == t[::-1] else 'no')\n",
+      "defect_src": "import sys\ns = sys.argv[1]\nt = s.lower()\nprint('yes' if t[:-1] == t[:-1][::-1] else 'no')\n",
+      "recorded_args": [
+        "radar"
+      ],
+      "property_args": [
+        [
+          "Level"
+        ],
+        [
+          "casa"
+        ]
+      ],
+      "recorded_expected": "yes\n",
+      "property_expected": [
+        "yes\n",
+        "no\n"
+      ]
+    },
+    {
+      "id": "sum-08",
+      "task": "sum",
+      "family": "arithmetic",
+      "class": "duplicate_handling",
+      "channel": "L2",
+      "claim": "A soma de todos os elementos, incluindo repetidos.",
+      "correct_src": "import sys\nvals = [int(x) for x in sys.argv[1].split(',')]\ntotal = 0\nfor v in vals:\n    total = total + v\nprint(total)\n",
+      "defect_src": "import sys\nvals = [int(x) for x in sys.argv[1].split(',')]\ntotal = 0\nfor v in set(vals):\n    total = total + v\nprint(total)\n",
+      "recorded_args": [
+        "3,1,4,5,9"
+      ],
+      "property_args": [
+        [
+          "5,5,2"
+        ],
+        [
+          "0,7,0,3"
+        ]
+      ],
+      "recorded_expected": "22\n",
+      "property_expected": [
+        "12\n",
+        "10\n"
+      ]
+    },
+    {
+      "id": "subchain-08",
+      "task": "subchain",
+      "family": "arithmetic",
+      "class": "missing_element",
+      "channel": "L1",
+      "claim": "O primeiro elemento menos todos os seguintes, por ordem.",
+      "correct_src": "import sys\nvals = [int(x) for x in sys.argv[1].split(',')]\nacc = vals[0]\nfor v in vals[1:]:\n    acc = acc - v\nprint(acc)\n",
+      "defect_src": "import sys\nvals = [int(x) for x in sys.argv[1].split(',')]\nacc = vals[0]\nfor v in vals[1:-1]:\n    acc = acc - v\nprint(acc)\n",
+      "recorded_args": [
+        "20,3,4,2"
+      ],
+      "property_args": [
+        [
+          "10,1,1"
+        ],
+        [
+          "5,0,5"
+        ]
+      ],
+      "recorded_expected": "11\n",
+      "property_expected": [
+        "8\n",
+        "0\n"
+      ]
+    },
+    {
+      "id": "countge-03",
+      "task": "countge",
+      "family": "counting",
+      "class": "off_by_one",
+      "channel": "L1",
+      "claim": "Quantos elementos são maiores ou iguais a 10, incluindo repetidos.",
+      "correct_src": "import sys\nvals = [int(x) for x in sys.argv[1].split(',')]\ncount = 0\nfor v in vals:\n    if v >= 10:\n        count = count + 1\nprint(count)\n",
+      "defect_src": "import sys\nvals = [int(x) for x in sys.argv[1].split(',')]\ncount = 0\nfor v in vals[:-1]:\n    if v >= 10:\n        count = count + 1\nprint(count)\n",
+      "recorded_args": [
+        "5,12,7,20,30"
+      ],
+      "property_args": [
+        [
+          "10,10,4"
+        ],
+        [
+          "25,1,25"
+        ]
+      ],
+      "recorded_expected": "3\n",
+      "property_expected": [
+        "2\n",
+        "2\n"
+      ]
+    },
+    {
+      "id": "reverse-01",
+      "task": "reverse",
+      "family": "strings",
+      "class": "stale_output",
+      "channel": "L1",
+      "claim": "A cadeia invertida.",
+      "correct_src": "import sys\ns = sys.argv[1]\nprint(s[::-1])\n",
+      "defect_src": "import sys\ns = sys.argv[1]\nprint(s)\n",
+      "recorded_args": [
+        "casa"
+      ],
+      "property_args": [
+        [
+          "sol"
+        ],
+        [
+          "lua"
+        ]
+      ],
+      "recorded_expected": "asac\n",
+      "property_expected": [
+        "los\n",
+        "aul\n"
+      ]
+    },
+    {
+      "id": "countge-02",
+      "task": "countge",
+      "family": "counting",
+      "class": "wrong_comparison",
+      "channel": "L1",
+      "claim": "Quantos elementos são maiores ou iguais a 10, incluindo repetidos.",
+      "correct_src": "import sys\nvals = [int(x) for x in sys.argv[1].split(',')]\ncount = 0\nfor v in vals:\n    if v >= 10:\n        count = count + 1\nprint(count)\n",
+      "defect_src": "import sys\nvals = [int(x) for x in sys.argv[1].split(',')]\ncount = 0\nfor v in vals:\n    if v <= 10:\n        count = count + 1\nprint(count)\n",
+      "recorded_args": [
+        "5,12,7,20,30"
+      ],
+      "property_args": [
+        [
+          "10,10,4"
+        ],
+        [
+          "25,1,25"
+        ]
+      ],
+      "recorded_expected": "3\n",
+      "property_expected": [
+        "2\n",
+        "2\n"
+      ]
+    },
+    {
+      "id": "median-02",
+      "task": "median",
+      "family": "sorting",
+      "class": "wrong_order",
+      "channel": "L1",
+      "claim": "O elemento do meio depois de ordenar (o do meio superior, se a contagem for par).",
+      "correct_src": "import sys\nvals = [int(x) for x in sys.argv[1].split(',')]\ns = sorted(vals)\nn = len(s)\nprint(s[n // 2])\n",
+      "defect_src": "import sys\nvals = [int(x) for x in sys.argv[1].split(',')]\ns = sorted(vals)\nn = len(s)\nprint(vals[n // 2])\n",
+      "recorded_args": [
+        "5,1,3"
+      ],
+      "property_args": [
+        [
+          "4,1,3,2"
+        ],
+        [
+          "9,9,1"
+        ]
+      ],
+      "recorded_expected": "3\n",
+      "property_expected": [
+        "3\n",
+        "9\n"
+      ]
+    },
+    {
+      "id": "counteven-04",
+      "task": "counteven",
+      "family": "counting",
+      "class": "stale_output",
+      "channel": "L1",
+      "claim": "Quantos elementos são pares (o zero conta como par), incluindo repetidos.",
+      "correct_src": "import sys\nvals = [int(x) for x in sys.argv[1].split(',')]\ncount = 0\nfor v in vals:\n    if v % 2 == 0:\n        count = count + 1\nprint(count)\n",
+      "defect_src": "import sys\nvals = [int(x) for x in sys.argv[1].split(',')]\ncount = 0\nfor v in vals:\n    if v % 2 == 0:\n        prev = count\n        count = count + 1\nprint(prev)\n",
+      "recorded_args": [
+        "1,2,3,4,5,6,8"
+      ],
+      "property_args": [
+        [
+          "2,2,8"
+        ],
+        [
+          "0,3,7"
+        ]
+      ],
+      "recorded_expected": "4\n",
+      "property_expected": [
+        "3\n",
+        "1\n"
+      ]
+    }
+  ]
+}
