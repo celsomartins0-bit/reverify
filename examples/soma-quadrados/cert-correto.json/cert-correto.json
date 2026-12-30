@@ -1,0 +1,46 @@
+{
+  "format_version": "1",
+  "id": "soma-quadrados-correto",
+  "created_utc": "2026-12-29T17:14:29+00:00",
+  "claim": {
+    "type": "python-result",
+    "text": "A soma dos quadrados de 1 a 10 é 385."
+  },
+  "files": [
+    {
+      "path": "checker.py",
+      "sha256": "ace07f560732a95180dcf22c69918a4223f640153791b2035d1472a4b714a83d",
+      "role": "checker"
+    },
+    {
+      "path": "program.py",
+      "sha256": "90f0c369e733c33b9f537de2a132cabd5f43550fcbb380ab51043a626895d40e",
+      "role": "program"
+    }
+  ],
+  "command": [
+    "python3",
+    "program.py"
+  ],
+  "seed": 0,
+  "tool_versions_at_creation": {
+    "python": "3.12.3",
+    "reverify": "0.1.0",
+    "platform": "Linux-7.0.0-58-generic-x86_64-with-glibc2.39"
+  },
+  "expected": {
+    "exit_code": 0,
+    "stdout": "385\n",
+    "stdout_sha256": "5476dba1f4bd59f1444ca1fd0770c1db808311b772f7685b3ff60ad7956418a8"
+  },
+  "not_verified": [
+    "Whether the claim itself is the right claim to make (correct statement, correct specification) was not reviewed.",
+    "Whether the code or proof is fit for any particular purpose was not assessed.",
+    "Inputs other than the ones recorded in the certificate were not tested, except where independent property checks are listed.",
+    "The honesty of the certificate's recorded expected outcome is not established by verification; verification establishes that the recorded files reproduce it."
+  ],
+  "checker_command": [
+    "/usr/bin/python3",
+    "checker.py"
+  ]
+}
