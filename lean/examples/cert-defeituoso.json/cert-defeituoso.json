@@ -1,0 +1,42 @@
+{
+  "format_version": "1",
+  "id": "lean-add-comm-defeituoso",
+  "created_utc": "2026-12-29T17:25:35+00:00",
+  "claim": {
+    "type": "lean-proof",
+    "text": "Para todos os naturais a e b, a + b = b + a, sem axiomas além dos permitidos (nenhum)."
+  },
+  "files": [
+    {
+      "path": "proof.lean",
+      "sha256": "a2c5e7aa72f23a73df54637c2d4f0c12a023e7981e3defb7fba4fd5eaefa70b4",
+      "role": "proof"
+    }
+  ],
+  "command": [
+    "/home/hatch/workspace/goals/descoberta-original-a-partir-de-brocard-ramanujan/hidden_files/lean/elan-home/toolchains/leanprover--lean4---v4.36.0/bin/lean",
+    "proof.lean"
+  ],
+  "seed": 0,
+  "tool_versions_at_creation": {
+    "python": "3.12.3",
+    "reverify": "0.1.0",
+    "platform": "Linux-7.0.0-58-generic-x86_64-with-glibc2.39"
+  },
+  "expected": {
+    "exit_code": 0,
+    "stdout": "",
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "not_verified": [
+    "Whether the claim itself is the right claim to make (correct statement, correct specification) was not reviewed.",
+    "Whether the code or proof is fit for any particular purpose was not assessed.",
+    "Inputs other than the ones recorded in the certificate were not tested, except where independent property checks are listed.",
+    "The honesty of the certificate's recorded expected outcome is not established by verification; verification establishes that the recorded files reproduce it."
+  ],
+  "lean": {
+    "file": "proof.lean",
+    "theorem": "add_comm_example",
+    "allowed_axioms": []
+  }
+}
