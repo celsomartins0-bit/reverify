@@ -1,0 +1,350 @@
+{
+  "tool": "ReVerify Fase 3 — benchmark externo QuixBugs",
+  "complete": true,
+  "programs_scored": 31,
+  "detected": 30,
+  "detection_rate": 0.967741935483871,
+  "controls": 31,
+  "false_positives": 0,
+  "note": "Só entram programas cujo controlo (versão correta) passou; falsos positivos medem-se nesses controlos: 0 por construção da contagem — programas excluídos por falha do controlo estão listados em excluded.",
+  "excluded": [],
+  "cases": [
+    {
+      "program": "bitcount",
+      "n_cases": 6,
+      "detected": true,
+      "channel": "L1",
+      "defect_level": "L0",
+      "failures": [
+        "exit code mismatch: expected 0, got None",
+        "stdout mismatch: reproduced output differs from the certificate's expected output"
+      ]
+    },
+    {
+      "program": "bucketsort",
+      "n_cases": 6,
+      "detected": true,
+      "channel": "L2",
+      "defect_level": "L0",
+      "failures": [
+        "declared property 'propriedade-1' failed: expected exit 0 and stdout '[1, 2, 3, 5, 9, 11]\n', got exit 0 and stdout '[0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 2, 3, 3, 3, 3, 3, 3, 3, 3, 3, 4, 5, 5, 5, 5, 5]\n'",
+        "declared property 'propriedade-2' failed: expected exit 0 and stdout '[2, 2, 3, 3, 4, 5]\n', got exit 0 and stdout '[0, 0, 0, 1, 1, 2, 2, 2, 2, 3, 3, 4, 4, 4, 5, 5, 5, 5, 5]\n'",
+        "declared property 'propriedade-3' failed: expected exit 0 and stdout '[1, 1, 2, 2, 3, 4, 4, 6, 9, 9]\n', got exit 0 and stdout '[0, 1, 1, 1, 2, 2, 2, 2, 3, 3, 3, 3, 3, 3, 4, 4, 4, 4, 5, 5, 6, 6, 6, 6, 6, 6, 6, 6, 6, 7, 8, 8, 9, 9, 9, 9, 9, 9, 9, 9, 9]\n'"
+      ]
+    },
+    {
+      "program": "find_first_in_sorted",
+      "n_cases": 6,
+      "detected": true,
+      "channel": "L2",
+      "defect_level": "L0",
+      "failures": [
+        "declared property 'propriedade-1' failed: expected exit 0 and stdout '-1\n', got exit 1 and stdout ''",
+        "declared property 'propriedade-2' failed: expected exit 0 and stdout '-1\n', got exit None and stdout ''",
+        "declared property 'propriedade-4' failed: expected exit 0 and stdout '-1\n', got exit None and stdout ''"
+      ]
+    },
+    {
+      "program": "find_in_sorted",
+      "n_cases": 6,
+      "detected": true,
+      "channel": "L2",
+      "defect_level": "L0",
+      "failures": [
+        "declared property 'propriedade-1' failed: expected exit 0 and stdout '-1\n', got exit 1 and stdout ''"
+      ]
+    },
+    {
+      "program": "flatten",
+      "n_cases": 6,
+      "detected": true,
+      "channel": "L1",
+      "defect_level": "L0",
+      "failures": [
+        "stdout mismatch: reproduced output differs from the certificate's expected output"
+      ]
+    },
+    {
+      "program": "gcd",
+      "n_cases": 6,
+      "detected": true,
+      "channel": "L2",
+      "defect_level": "L0",
+      "failures": [
+        "declared property 'propriedade-1' failed: expected exit 0 and stdout '13\n', got exit 1 and stdout ''",
+        "declared property 'propriedade-2' failed: expected exit 0 and stdout '1\n', got exit 1 and stdout ''",
+        "declared property 'propriedade-3' failed: expected exit 0 and stdout '20\n', got exit 1 and stdout ''"
+      ]
+    },
+    {
+      "program": "get_factors",
+      "n_cases": 6,
+      "detected": true,
+      "channel": "L2",
+      "defect_level": "L0",
+      "failures": [
+        "declared property 'propriedade-1' failed: expected exit 0 and stdout '[2, 2, 5, 5]\n', got exit 0 and stdout '[2, 2, 5]\n'",
+        "declared property 'propriedade-2' failed: expected exit 0 and stdout '[101]\n', got exit 0 and stdout '[]\n'",
+        "declared property 'propriedade-3' failed: expected exit 0 and stdout '[2, 2, 2, 13]\n', got exit 0 and stdout '[2, 2, 2]\n'"
+      ]
+    },
+    {
+      "program": "hanoi",
+      "n_cases": 6,
+      "detected": true,
+      "channel": "L2",
+      "defect_level": "L0",
+      "failures": [
+        "declared property 'propriedade-1' failed: expected exit 0 and stdout '[[1, 3]]\n', got exit 0 and stdout '[[1, 2]]\n'",
+        "declared property 'propriedade-2' failed: expected exit 0 and stdout '[[1, 2], [1, 3], [2, 3]]\n', got exit 0 and stdout '[[1, 3], [1, 2], [2, 1]]\n'",
+        "declared property 'propriedade-3' failed: expected exit 0 and stdout '[[1, 3], [1, 2], [3, 2], [1, 3], [2, 1], [2, 3], [1, 3]]\n', got exit 0 and stdout '[[1, 2], [1, 3], [3, 1], [1, 2], [2, 3], [2, 1], [1, 2]]\n'"
+      ]
+    },
+    {
+      "program": "is_valid_parenthesization",
+      "n_cases": 3,
+      "detected": true,
+      "channel": "L2",
+      "defect_level": "L0",
+      "failures": [
+        "declared property 'propriedade-2' failed: expected exit 0 and stdout 'false\n', got exit 0 and stdout 'true\n'"
+      ]
+    },
+    {
+      "program": "kheapsort",
+      "n_cases": 4,
+      "detected": true,
+      "channel": "L2",
+      "defect_level": "L0",
+      "failures": [
+        "declared property 'propriedade-1' failed: expected exit 0 and stdout '[1, 2, 3, 4, 5]\n', got exit 0 and stdout '[2, 2, 1, 3, 3, 4, 5]\n'",
+        "declared property 'propriedade-2' failed: expected exit 0 and stdout '[1, 2, 3, 4, 5]\n', got exit 0 and stdout '[2, 3, 3, 2, 1, 4, 4, 5, 5]\n'",
+        "declared property 'propriedade-3' failed: expected exit 0 and stdout '[1, 3, 5, 6, 12]\n', got exit 0 and stdout '[3, 3, 5, 1, 5, 6, 12, 12]\n'"
+      ]
+    },
+    {
+      "program": "knapsack",
+      "n_cases": 6,
+      "detected": true,
+      "channel": "L2",
+      "defect_level": "L0",
+      "failures": [
+        "declared property 'propriedade-1' failed: expected exit 0 and stdout '30\n', got exit 0 and stdout '20\n'",
+        "declared property 'propriedade-3' failed: expected exit 0 and stdout '51\n', got exit 0 and stdout '47\n'",
+        "declared property 'propriedade-4' failed: expected exit 0 and stdout '107\n', got exit 0 and stdout '102\n'"
+      ]
+    },
+    {
+      "program": "kth",
+      "n_cases": 6,
+      "detected": true,
+      "channel": "L1",
+      "defect_level": "L0",
+      "failures": [
+        "exit code mismatch: expected 0, got 1",
+        "stdout mismatch: reproduced output differs from the certificate's expected output"
+      ]
+    },
+    {
+      "program": "lcs_length",
+      "n_cases": 6,
+      "detected": true,
+      "channel": "L1",
+      "defect_level": "L0",
+      "failures": [
+        "stdout mismatch: reproduced output differs from the certificate's expected output"
+      ]
+    },
+    {
+      "program": "levenshtein",
+      "n_cases": 5,
+      "detected": true,
+      "channel": "L1",
+      "defect_level": "L0",
+      "failures": [
+        "stdout mismatch: reproduced output differs from the certificate's expected output"
+      ]
+    },
+    {
+      "program": "lis",
+      "n_cases": 6,
+      "detected": false,
+      "channel": null,
+      "defect_level": "L2",
+      "failures": []
+    },
+    {
+      "program": "longest_common_subsequence",
+      "n_cases": 6,
+      "detected": true,
+      "channel": "L2",
+      "defect_level": "L0",
+      "failures": [
+        "declared property 'propriedade-3' failed: expected exit 0 and stdout '\"tsitest\"\n', got exit 0 and stdout '\"tiitest\"\n'"
+      ]
+    },
+    {
+      "program": "max_sublist_sum",
+      "n_cases": 6,
+      "detected": true,
+      "channel": "L1",
+      "defect_level": "L0",
+      "failures": [
+        "stdout mismatch: reproduced output differs from the certificate's expected output"
+      ]
+    },
+    {
+      "program": "mergesort",
+      "n_cases": 6,
+      "detected": true,
+      "channel": "L2",
+      "defect_level": "L0",
+      "failures": [
+        "declared property 'propriedade-1' failed: expected exit 0 and stdout '[1, 2, 4, 6, 7, 33, 72]\n', got exit 1 and stdout ''",
+        "declared property 'propriedade-2' failed: expected exit 0 and stdout '[1, 1, 2, 3, 3, 3, 4, 5, 5, 5, 6, 7, 8, 9, 9, 9]\n', got exit 1 and stdout ''",
+        "declared property 'propriedade-3' failed: expected exit 0 and stdout '[1, 2, 3, 4, 5]\n', got exit 1 and stdout ''"
+      ]
+    },
+    {
+      "program": "next_palindrome",
+      "n_cases": 5,
+      "detected": true,
+      "channel": "L2",
+      "defect_level": "L0",
+      "failures": [
+        "declared property 'propriedade-4' failed: expected exit 0 and stdout '[1, 0, 0, 1]\n', got exit 0 and stdout '[1, 0, 0, 0, 1]\n'"
+      ]
+    },
+    {
+      "program": "next_permutation",
+      "n_cases": 6,
+      "detected": true,
+      "channel": "L1",
+      "defect_level": "L0",
+      "failures": [
+        "stdout mismatch: reproduced output differs from the certificate's expected output"
+      ]
+    },
+    {
+      "program": "pascal",
+      "n_cases": 5,
+      "detected": true,
+      "channel": "L2",
+      "defect_level": "L0",
+      "failures": [
+        "declared property 'propriedade-1' failed: expected exit 0 and stdout '[[1], [1, 1]]\n', got exit 0 and stdout '[[1], [1]]\n'",
+        "declared property 'propriedade-2' failed: expected exit 0 and stdout '[[1], [1, 1], [1, 2, 1]]\n', got exit 1 and stdout ''",
+        "declared property 'propriedade-3' failed: expected exit 0 and stdout '[[1], [1, 1], [1, 2, 1], [1, 3, 3, 1]]\n', got exit 1 and stdout ''"
+      ]
+    },
+    {
+      "program": "possible_change",
+      "n_cases": 6,
+      "detected": true,
+      "channel": "L2",
+      "defect_level": "L0",
+      "failures": [
+        "declared property 'propriedade-1' failed: expected exit 0 and stdout '4\n', got exit 1 and stdout ''",
+        "declared property 'propriedade-2' failed: expected exit 0 and stdout '121\n', got exit 1 and stdout ''",
+        "declared property 'propriedade-3' failed: expected exit 0 and stdout '18\n', got exit 1 and stdout ''"
+      ]
+    },
+    {
+      "program": "powerset",
+      "n_cases": 5,
+      "detected": true,
+      "channel": "L1",
+      "defect_level": "L0",
+      "failures": [
+        "stdout mismatch: reproduced output differs from the certificate's expected output"
+      ]
+    },
+    {
+      "program": "quicksort",
+      "n_cases": 6,
+      "detected": true,
+      "channel": "L2",
+      "defect_level": "L0",
+      "failures": [
+        "declared property 'propriedade-1' failed: expected exit 0 and stdout '[1, 1, 2, 3, 3, 3, 4, 5, 5, 5, 6, 7, 8, 9, 9, 9]\n', got exit 0 and stdout '[1, 2, 3, 4, 5, 6, 7, 8, 9]\n'"
+      ]
+    },
+    {
+      "program": "rpn_eval",
+      "n_cases": 6,
+      "detected": true,
+      "channel": "L1",
+      "defect_level": "L0",
+      "failures": [
+        "stdout mismatch: reproduced output differs from the certificate's expected output"
+      ]
+    },
+    {
+      "program": "shunting_yard",
+      "n_cases": 6,
+      "detected": true,
+      "channel": "L2",
+      "defect_level": "L0",
+      "failures": [
+        "declared property 'propriedade-2' failed: expected exit 0 and stdout '[10, 5, \"-\", 2, \"-\"]\n', got exit 0 and stdout '[10, 5, 2]\n'",
+        "declared property 'propriedade-3' failed: expected exit 0 and stdout '[34, 12, 5, \"/\", \"-\"]\n', got exit 0 and stdout '[34, 12, 5]\n'",
+        "declared property 'propriedade-4' failed: expected exit 0 and stdout '[4, 9, 9, \"*\", \"+\", 10, \"-\", 13, \"+\"]\n', got exit 0 and stdout '[4, 9, 9, 10, 13]\n'"
+      ]
+    },
+    {
+      "program": "sieve",
+      "n_cases": 6,
+      "detected": true,
+      "channel": "L2",
+      "defect_level": "L0",
+      "failures": [
+        "declared property 'propriedade-1' failed: expected exit 0 and stdout '[2]\n', got exit 0 and stdout '[]\n'",
+        "declared property 'propriedade-2' failed: expected exit 0 and stdout '[2, 3]\n', got exit 0 and stdout '[]\n'",
+        "declared property 'propriedade-3' failed: expected exit 0 and stdout '[2, 3, 5, 7]\n', got exit 0 and stdout '[]\n'"
+      ]
+    },
+    {
+      "program": "sqrt",
+      "n_cases": 4,
+      "detected": true,
+      "channel": "L1",
+      "defect_level": "L0",
+      "failures": [
+        "exit code mismatch: expected 0, got None",
+        "stdout mismatch: reproduced output differs from the certificate's expected output"
+      ]
+    },
+    {
+      "program": "subsequences",
+      "n_cases": 6,
+      "detected": true,
+      "channel": "L1",
+      "defect_level": "L0",
+      "failures": [
+        "stdout mismatch: reproduced output differs from the certificate's expected output"
+      ]
+    },
+    {
+      "program": "to_base",
+      "n_cases": 6,
+      "detected": true,
+      "channel": "L2",
+      "defect_level": "L0",
+      "failures": [
+        "declared property 'propriedade-3' failed: expected exit 0 and stdout '\"1F\"\n', got exit 0 and stdout '\"F1\"\n'",
+        "declared property 'propriedade-4' failed: expected exit 0 and stdout '\"101001\"\n', got exit 0 and stdout '\"100101\"\n'"
+      ]
+    },
+    {
+      "program": "wrap",
+      "n_cases": 5,
+      "detected": true,
+      "channel": "L1",
+      "defect_level": "L0",
+      "failures": [
+        "stdout mismatch: reproduced output differs from the certificate's expected output"
+      ]
+    }
+  ],
+  "elapsed_seconds": 131.3
+}
