@@ -153,6 +153,28 @@ prova Lean correta passa em L3 sem axiomas; prova com axioma escondido é
 rejeitada. Os 8 testes da v0 continuam a passar e a demonstração
 soma-quadrados continua PASS em L2 / FAIL em L0, como na v0.
 
+## Fase 3 — benchmark externo QuixBugs (30 dez 2026)
+
+Primeira medição contra defeitos de fora: o conjunto público QuixBugs
+(31 programas com casos de teste utilizáveis, defeitos reais de uma
+linha escritos por outras pessoas). Certificado por programa: 1 caso
+registado + até 4 propriedades declaradas (casos seguintes do conjunto);
+limite de 15 s por corrida.
+
+```
+python3 benchmark/external_quixbugs/run_quixbugs.py <QuixBugs>
+→ 30/31 defeitos externos detetados (12 em L1, 18 só em L2)
+→ 31 controlos (versões corretas), 0 falsos positivos
+→ único falhanço: lis — o defeito só diverge a partir do 9.º caso de
+  teste e o certificado declarava os primeiros 5 (limite de cobertura
+  dos casos declarados, verificado à parte)
+```
+
+Detalhe: `benchmark/external_quixbugs/RESULTS.md` e
+`benchmark/external_quixbugs/results_quixbugs.json`. Leitura honesta:
+defeitos externos e reais, mas "de manual", em programas pequenos; não
+são defeitos de código de IA em projetos reais, que continua por testar.
+
 ## O que não foi executado nesta fase
 
 - Nenhum código de terceiros; o manuscrito e o pacote de auditoria da
